@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "checkedAt": "2026-11-29T11:33:00.000Z",
+  "checkedAt": "2026-11-29T13:54:08.990Z",
   "members": {
     "#V209R0C02": {
       "memberTag": "#V209R0C02",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-11-29T11:33:00.000Z",
+      "checkedAt": "2026-11-29T13:54:08.990Z",
       "clanTag": "#G8LC2QJV",
       "clanName": "VIET NAM NO.1",
-      "firstObservedInPriorAt": "2026-10-09T23:40:28.000Z",
+      "firstObservedInPriorAt": "2026-10-24T10:49:45.000Z",
       "lastObservedInPriorAt": "2026-11-25T14:10:44.000Z",
       "firstObservedInCurrentAt": "2026-11-27T10:56:22.000Z",
       "source": "WarStats mirrored Clash Royale API",
@@ -32,7 +32,7 @@
     "#8VUGY0VQR": {
       "memberTag": "#8VUGY0VQR",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-11-29T11:33:00.000Z",
+      "checkedAt": "2026-11-29T13:54:08.990Z",
       "result": "prior-clan-unverified"
     },
     "#VJ0Q00JPL": {
