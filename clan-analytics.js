@@ -123,7 +123,7 @@ function analyzeMember(m) {
     (score == null ? '—' : score + '/100') + ' · Donate: ' + donations +
     ' · Offline: ' + daysOffline + ' ngày';
 
-  return { tag, name, role, roleLabel, trophies, donations, donationsReceived, daysOffline, warParticipation, warFame, decksThisWeek, warDecksHistory, trackerStatus, cw2History, contribution, score, eliteRanking, warEvaluation, latestFame: warEvaluation.latestFame, latestWarDecks: warEvaluation.latestDecks, warDecksVerifiedHistory: src.warDecksVerifiedHistory || [], verifiedWarWeeks: src.verifiedWarWeeks ?? 0, status, statusLabel, reason };
+  return { tag, name, role, roleLabel, trophies, donations, donationsReceived, daysOffline, warParticipation, warFame, decksThisWeek, warDecksHistory, trackerStatus, currentClanTag: src.currentClanTag, priorClanAuditAsOf: src.priorClanAuditAsOf, priorClanWar: src.priorClanWar, cw2History, contribution, score, eliteRanking, warEvaluation, latestFame: warEvaluation.latestFame, latestWarDecks: warEvaluation.latestDecks, warDecksVerifiedHistory: src.warDecksVerifiedHistory || [], verifiedWarWeeks: src.verifiedWarWeeks ?? 0, status, statusLabel, reason };
 }
 
 function analyzeClan(clanData) {
@@ -199,7 +199,12 @@ window.ClanAnalytics.analyzeMember = function(m) {
 window.ClanAnalytics.analyzeClan = function(d) {
   const c = _origAC(d);
   const raw = Array.isArray(d?.members) && d.members.length ? d.members : c.members;
-  c.members = raw.map(window.ClanAnalytics.analyzeMember);
+  const audit = d?.priorClanWarAudit?.version === 1 ? d.priorClanWarAudit.members : null;
+  c.members = raw.map(m => window.ClanAnalytics.analyzeMember({ ...m,
+    currentClanTag: c.tag,
+    priorClanAuditAsOf: d?.updatedAt ?? m.priorClanAuditAsOf,
+    priorClanWar: m.priorClanWar ?? (audit && Object.hasOwn(audit, m.tag) ? audit[m.tag] : null)
+  }));
   c.counts = { total: c.members.length, good: 0, warning: 0, kick: 0 };
   let totalDonations = 0;
   let totalDonationsReceived = 0;

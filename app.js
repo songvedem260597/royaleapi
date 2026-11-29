@@ -241,8 +241,23 @@ function renderCW2Panel(member) {
       'Fame TB ' + Math.round(personalAverage).toLocaleString('en-US') + ' · ' +
       member.warEvaluation.averagedWarWeeks + ' kỳ xác minh';
     meta.innerHTML = '<strong>' + member.name + '</strong> <span class="tag-mono">' + member.tag + '</span> ' +
-      '<span class="role-badge">' + member.roleLabel + '</span> ' + statusBadge(member.status) +
+      '<span class="role-badge">' + member.roleLabel + '</span> ' + statusBadge(member.status, member) +
       ' <span class="cw2-personal-average" title="Lịch sử War cá nhân hiện có; chưa xác minh ngày gia nhập Clan">' + averageSummary + '</span>';
+    const previous = member.warEvaluation?.priorClanReview;
+    if (previous) {
+      const evidence = document.createElement('p');
+      evidence.className = 'prior-clan-war-note';
+      evidence.textContent = previous.summary;
+      if (previous.clanTag) {
+        const link = document.createElement('a');
+        link.href = 'https://www.warstats.info/clan/' + encodeURIComponent(previous.clanTag.slice(1));
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'War Log clan trước ↗';
+        evidence.append(' ', link);
+      }
+      meta.append(evidence);
+    }
   }
   const link = document.getElementById('cw2-royaleapi-link');
   if (link) link.href = 'https://royaleapi.com/player/' + member.tag.replace('#', '');
@@ -361,10 +376,23 @@ function render() {
 function showKickList() {
   const out = document.getElementById('kick-output');
   if (!out) return;
-  const kicks = currentClan.members.filter(m => m.status === 'kick');
-  out.innerHTML = kicks.length
-    ? '<p>Đây là danh sách <strong>đề xuất kiểm tra</strong>, không tự động Kick. Leader cần xác minh báo nghỉ phép và thời điểm gia nhập.</p><ul>' + kicks.map(m => '<li><strong>' + m.name + '</strong> <span class="tag-mono">' + m.tag + '</span> — ' + (m.warEvaluation?.reason || '') + '</li>').join('') + '</ul>'
-    : '<p>Không có thành viên nào cần xem xét do bỏ War liên tiếp.</p>';
+  const kicks = window.WintertimeWarEvaluation.kickReviewCandidates(currentClan.members);
+  const summary = document.createElement('p');
+  summary.textContent = kicks.length
+    ? 'Danh sách đề xuất kiểm tra, không tự động Kick. Leader cần xác minh báo nghỉ phép và thời điểm gia nhập.'
+    : 'Không có thành viên nào cần xem xét do bỏ War liên tiếp.';
+  out.replaceChildren(summary);
+  if (kicks.length) {
+    const list = document.createElement('ul');
+    for (const member of kicks) {
+      const item = document.createElement('li');
+      const name = document.createElement('strong');
+      name.textContent = member.name;
+      item.append(name, ' ' + member.tag + ' — ' + (member.warEvaluation?.priorClanKickPriority ? 'Ưu tiên từ clan trước: ' : '') + (member.warEvaluation?.reason || ''));
+      list.append(item);
+    }
+    out.append(list);
+  }
   out.removeAttribute('hidden');
 }
 
@@ -536,10 +564,10 @@ function renderTable(clan) {
       '<td><strong>🏅 ' + (m.latestFame == null ? '—' : m.latestFame.toLocaleString('en-US')) + ' Fame kỳ ' + (m.warEvaluation?.latestSeason || '—') + '</strong> <small>(' + observedDecks + ' Deck đã xác minh / ' + (m.verifiedWarWeeks || 0) + ' kỳ · War ' + (m.warParticipation == null ? '—' : m.warParticipation + '%') + ')</small><div class="deck-mini-list">' + decks + '</div></td>' +
       '<td>' + m.donations + ' / ' + (m.donationsReceived || 0) + '</td>' +
       '<td><div class="score-bar"><div class="score-fill" style="width:' + (pct == null ? 0 : pct) + '%"></div></div><small>' + (pct == null ? '—' : pct + '/100') + '</small></td>' +
-      '<td><div class="cell-eval">' + statusBadge(m.status) +
+      '<td><div class="cell-eval">' + statusBadge(m.status, m) +
         '<span class="member-average" title="Fame trung bình từ mọi kỳ War cá nhân đã xác minh; chưa xác minh ngày gia nhập Clan">TB ' +
         (m.warEvaluation?.averageFame == null ? '—' : Math.round(m.warEvaluation.averageFame).toLocaleString('en-US') + ' Fame / ' + m.warEvaluation.averagedWarWeeks + ' kỳ') +
-        '</span><button type="button" class="btn btn-ghost btn-sm" aria-label="Xem chi tiết War của thành viên">Chi tiết War</button></div><span class="sr-only">' + (m.reason || '') + '</span></td>' +
+        '</span><button type="button" class="btn btn-ghost btn-sm" aria-label="Xem chi tiết War của thành viên">Chi tiết War</button></div><span class="sr-only">' + String(m.reason || '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;') + '</span></td>' +
       '</tr>';
   }).join('');
   tbody.querySelectorAll('.member-row-clickable').forEach(tr => {
@@ -573,13 +601,13 @@ function statusBadge(s) {
     const optWarn = filterSel.querySelector('option[value="warning"]');
     const optKick = filterSel.querySelector('option[value="kick"]');
     if (optGood) optGood.textContent = 'Ưu tú';
-    if (optWarn) optWarn.textContent = 'Cảnh báo (≤400 Fame)';
+    if (optWarn) optWarn.textContent = 'Cảnh báo';
     if (optKick) optKick.textContent = 'Đề xuất xét Kick';
     upgradeCustomSelects();
   }
   if (currentClan && Array.isArray(currentClan.members)) {
     currentClan.members.forEach(m => {
-      if (m.status === 'warning') m.statusLabel = 'Cảnh báo';
+      if (m.status === 'warning') m.statusLabel = m.warEvaluation?.statusLabel || 'Cảnh báo';
       else if (m.status === 'average') m.statusLabel = 'Trung bình';
       else if (m.status === 'unknown') m.statusLabel = 'Chưa đủ dữ liệu';
       else if (m.status === 'kick') m.statusLabel = 'Đề xuất xét Kick';
@@ -604,7 +632,10 @@ function statusBadge(s) {
   }, 60000);
 })();
 
-function statusBadge(s) {
+function statusBadge(s, member) {
+  if (s === 'warning' && member?.warEvaluation?.priorClanKickPriority === true) {
+    return '<span class="badge badge-warning" title="Hai kỳ War liên tiếp ở clan trước ghi nhận 0 Deck">Cảnh báo · Ưu tiên xét Kick</span>';
+  }
   const map = { good: ['badge-good', 'Ưu tú'], average: ['badge-average', 'Trung bình'], warning: ['badge-warning', 'Cảnh báo'], kick: ['badge-kick', 'Đề xuất xét Kick'], unknown: ['badge-unknown', 'Chưa đủ dữ liệu'] };
   const [cls, label] = map[s] || ['badge-warning', s];
   return '<span class="badge ' + cls + '">' + label + '</span>';
@@ -1065,8 +1096,19 @@ renderSummary = function(clan) {
     '<div class="health-bar"><div class="health-fill" style="width:' + avg + '%"></div></div>';
 };
 render();
+let priorClanAuditPromise, priorClanAuditFetchedAt = 0;
+function loadPriorClanWarAudit() {
+  if (!priorClanAuditPromise || Date.now() - priorClanAuditFetchedAt >= 300_000) {
+    priorClanAuditFetchedAt = Date.now();
+    priorClanAuditPromise = fetch('./prior-clan-war-data.json', { cache: 'no-cache', signal: AbortSignal.timeout(5000) })
+      .then(response => response.ok ? response.json() : null)
+      .catch(() => null);
+  }
+  return priorClanAuditPromise;
+}
 fetchClan = async function() {
   const ts = Date.now();
+  const priorAudit = loadPriorClanWarAudit();
   const isExternalHost = typeof location !== 'undefined' && (location.hostname === 'wintertime.site' || location.hostname === 'www.wintertime.site' || location.hostname === 'wintertime.muatenmien.store' || location.hostname.endsWith('.github.io'));
   const urls = isExternalHost
     ? [
@@ -1084,7 +1126,7 @@ fetchClan = async function() {
       if (r.ok) {
         const d = await r.json();
         if (d && Array.isArray(d.members) && d.members.length) {
-          currentClan = CA.analyzeClan(d);
+          currentClan = CA.analyzeClan({ ...d, priorClanWarAudit: d.priorClanWarAudit ?? await priorAudit });
           lastUpdated = new Date();
           saveClanDatabase(currentClan);
           render();

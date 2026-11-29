@@ -1,0 +1,97 @@
+const assert = require('node:assert/strict');
+const { test } = require('node:test');
+const { evaluate, kickReviewCandidates } = require('./war-member-evaluation.js');
+const { findPriorClan, recentPriorRaces } = require('./scripts/audit-prior-clan-war.cjs');
+
+const current = '#GYQJL9GV', former = '#G8LC2QJV', memberTag = '#V209R0C02';
+const auditTime = '2026-11-29T10:00:00Z';
+const row = (season, day, decks = 0) => ({ season, endedAt: `2026-11-${day}T09:00:00Z`,
+  decks, decksVerified: true, recordedInWarLog: true });
+function member() {
+  return { tag: memberTag, currentClanTag: current, trackerStatus: 'Mới vào', priorClanAuditAsOf: auditTime,
+    cw2History: [], priorClanWar: { memberTag, currentClanTag: current, clanTag: former,
+      clanName: 'Clan trước', source: 'WarStats mirrored Clash Royale API', checkedAt: auditTime,
+      firstObservedInPriorAt: '2026-11-01T03:00:00Z', lastObservedInPriorAt: '2026-11-25T04:00:00Z',
+      firstObservedInCurrentAt: '2026-11-27T06:00:00Z', wars: [row('138-3', 23), row('138-2', 16)] } };
+}
+
+test('two confirmed zero Deck races in former clan warn only and prioritize manual review', () => {
+  const m = member(), result = evaluate(m);
+  assert.equal(result.status, 'warning');
+  assert.equal(result.priorClanKickPriority, true);
+  assert.equal(result.twoVerifiedZeroDecks, false);
+  assert.equal(result.averageFame, null);
+  assert.equal(result.decisionRequiresOfficer, true);
+  assert.match(result.reason, /16\/11\/2026: 0 Deck.*23\/11\/2026: 0 Deck/);
+  const regular = { tag: '#2LL9V9088', status: 'kick' };
+  const priority = { ...m, status: result.status, warEvaluation: result };
+  assert.deepEqual(kickReviewCandidates([regular, priority, { status: 'warning' }]), [priority, regular]);
+});
+
+test('missing, stale, wrong-player or non-consecutive history never counts as 0 Deck', () => {
+  const cases = [
+    e => { e.wars[0].decks = null; },
+    e => { e.wars[0].recordedInWarLog = false; },
+    e => { e.wars[0].decksVerified = false; },
+    e => { e.wars[1] = row('138-1', '09'); },
+    e => { e.wars[1] = row('138-3', 16); },
+    e => { e.memberTag = '#8VUGY0VQR'; },
+    e => { e.clanTag = current; },
+    e => { e.checkedAt = '2026-11-13T10:00:00Z'; },
+    e => { e.lastObservedInPriorAt = '2026-11-21T10:00:00Z'; },
+    e => { e.firstObservedInPriorAt = '2026-11-15T10:00:00Z'; }
+  ];
+  for (const change of cases) {
+    const m = member();
+    change(m.priorClanWar);
+    assert.equal(evaluate(m).status, 'unknown');
+    assert.equal(evaluate(m).priorClanKickPriority, false);
+  }
+});
+
+test('one played War, a member who is not new, or known WinterTime Fame is not flagged', () => {
+  const played = member();
+  played.priorClanWar.wars[0].decks = 16;
+  assert.equal(evaluate(played).status, 'unknown');
+  assert.match(evaluate(played).priorClanReview.summary, /16 Deck/);
+  assert.equal(evaluate({ ...member(), trackerStatus: 'Đáng tin' }).priorClanKickPriority, false);
+  const known = { ...member(), cw2History: [{ fame: 2000, fameVerified: true, recordedInWarLog: true }] };
+  assert.equal(evaluate(known).status, 'good');
+  assert.equal(evaluate(known).priorClanKickPriority, false);
+});
+
+test('collector uses the player’s team (not opponent clan) and preserves absent participant', () => {
+  const team = (tag, clanTag) => [{ tag, clan: { tag: clanTag, name: 'Clan' } }];
+  const battles = [
+    { battleTime: '20261127T060000.000Z', team: team(memberTag, current), opponent: team('#8VUGY0VQR', '#R00VCR2R') },
+    { battleTime: '20261125T040000.000Z', team: team(memberTag, former) },
+    { battleTime: '20261101T030000.000Z', team: team(memberTag, former) }
+  ];
+  const evidence = findPriorClan(battles, memberTag);
+  assert.equal(evidence.clanTag, former);
+  assert.equal(findPriorClan(battles.slice(0,1), memberTag), null);
+  const race = (day, sectionIndex, participants) => ({ seasonId: 138, sectionIndex,
+    createdDate: `202611${day}T090000.000Z`, standings: [{ clan: { tag: former, participants } }] });
+  const encoded = JSON.stringify({ riverRaceLog: { items: [race(23, 2, []),
+    race(16, 1, [{ tag: memberTag, decksUsed: 0 }]), race('09', 0, [{ tag: memberTag, decksUsed: 0 }])] }, meta: { source: 'official-api' } });
+  const wars = recentPriorRaces(encoded, evidence, memberTag);
+  assert.deepEqual(wars.map(w => [w.season, w.decks, w.recordedInWarLog]), [['138-3', null, false], ['138-2', 0, true]]);
+});
+
+test('clan payload adds the warning to the right member and does not count it as a kick', () => {
+  const fs = require('node:fs');
+  const vm = require('node:vm');
+  const ctx = { window: {} };
+  for (const name of ['contribution-score.js', 'war-history.js', 'war-member-evaluation.js', 'elite-ranking.js', 'clan-analytics.js']) {
+    vm.runInNewContext(fs.readFileSync(name, 'utf8'), ctx, { filename: name });
+  }
+  const a = member();
+  const result = ctx.window.ClanAnalytics.analyzeClan({ tag: current, updatedAt: auditTime,
+    priorClanWarAudit: { version: 1, members: { [memberTag]: a.priorClanWar } },
+    members: [{ tag: memberTag, trackerStatus: 'Mới vào', cw2History: [] },
+      { tag: '#8VUGY0VQR', trackerStatus: 'Mới vào', cw2History: [] }] });
+  assert.equal(result.members[0].warEvaluation.priorClanKickPriority, true);
+  assert.equal(result.members[1].status, 'unknown');
+  assert.equal(result.counts.warning, 1);
+  assert.equal(result.counts.kick, 0);
+});
