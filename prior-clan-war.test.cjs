@@ -162,3 +162,27 @@ test('unverified prior clan stays unknown and clearly indicates review needed', 
   assert.equal(result.priorClanKickPriority, false);
   assert.match(result.priorClanReview.summary, /cần xem xét/i);
 });
+
+test('bundled prior-clan audit flags vippromax with 2 consecutive verified 0-deck races in Lalalaland 3.0', () => {
+  const fs = require('node:fs');
+  const bundled = JSON.parse(fs.readFileSync('prior-clan-war-data.json', 'utf8'));
+  const entry = bundled.members['#VJ0Q00JPL'];
+  const result = evaluate({
+    tag: '#VJ0Q00JPL', currentClanTag: current, trackerStatus: 'Mới vào',
+    priorClanAuditAsOf: '2026-11-29T12:00:00Z', cw2History: [], priorClanWar: entry
+  });
+  assert.equal(result.status, 'warning');
+  assert.equal(result.priorClanKickPriority, true);
+  assert.equal(result.statusLabel, 'Cảnh báo · Ưu tiên xét Kick');
+  assert.deepEqual(result.priorClanReview.verifiedWars, [
+    { date: '23/11/2026', decks: 0 }, { date: '16/11/2026', decks: 0 }
+  ]);
+});
+
+test('roster and CW2 panel include direct RoyaleAPI War 2 links', () => {
+  const fs = require('node:fs');
+  const app = fs.readFileSync('app.js', 'utf8');
+  assert.match(app, /class="btn btn-ghost btn-sm btn-war2-link"/);
+  assert.match(app, /#cw2-history-chart/);
+  assert.match(app, /Mở War 2 ↗/);
+});

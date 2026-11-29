@@ -40,7 +40,7 @@
     const day = ms => Math.floor(ms / DAY);
     if (rows.length !== 2 || !newest?.season || !older?.season || newest.season === older.season ||
         ![t0, t1].every(Number.isFinite) || day(t1) - day(t0) !== 7 ||
-        t1 > lastOld || day(joined) - day(t1) >= 7 || firstOld > t0 - 7 * DAY ||
+        t1 > lastOld || day(joined) - day(t1) >= 7 || firstOld > t0 - 7 * DAY + 3_600_000 ||
         !rows.every(r => r.recordedInWarLog === true && r.decksVerified === true && Number.isInteger(r.decks) && r.decks >= 0)) {
       return { ...context, summary: `Clan trước: ${club}. Chưa xác minh đủ 2 kỳ War liên tiếp; không tính kỳ thiếu dữ liệu thành 0 Deck.` };
     }

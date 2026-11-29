@@ -2053,6 +2053,7 @@ a.meta-pill-copy-deck:focus-visible {
 .member-table th { white-space: normal; line-height: 1.4; }
 .member-table tbody td:nth-child(2) .tag-mono { font-size: 10.5px; margin-top: 2px; }
 .member-table .btn-sm { white-space: nowrap; }
+.member-table .btn-war2-link { text-decoration: none; }
 
 /* This long status strip has been intentionally retired from the visual UI. */
 .header-status { display: none !important; }

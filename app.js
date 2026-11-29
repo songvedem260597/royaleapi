@@ -528,10 +528,10 @@ syncWintertimeDataFile();
     const a = document.createElement('a');
     a.id = 'cw2-clan-analytics-link';
     a.className = 'btn btn-ghost';
-    a.href = 'https://royaleapi.com/player/' + (selectedMemberTag || '#2LL9V9088').replace('#', '');
+    a.href = 'https://royaleapi.com/player/' + (selectedMemberTag || '#2LL9V9088').replace('#', '') + '#cw2-history-chart';
     a.target = '_blank';
-    a.rel = 'noopener';
-    a.textContent = 'Hồ Sơ Cá Nhân ↗';
+    a.rel = 'noopener noreferrer';
+    a.textContent = 'Mở War 2 ↗';
     actions.appendChild(a);
   }
 })();
@@ -583,9 +583,14 @@ function renderTable(clan) {
       '<td><div class="cell-eval">' + statusBadge(m.status, m) +
         '<span class="member-average" title="Fame trung bình từ mọi kỳ War cá nhân đã xác minh; chưa xác minh ngày gia nhập Clan">TB ' +
         (m.warEvaluation?.averageFame == null ? '—' : Math.round(m.warEvaluation.averageFame).toLocaleString('en-US') + ' Fame / ' + m.warEvaluation.averagedWarWeeks + ' kỳ') +
-        '</span><button type="button" class="btn btn-ghost btn-sm" aria-label="Xem chi tiết War của thành viên">Chi tiết War</button></div><span class="sr-only">' + String(m.reason || '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;') + '</span></td>' +
+        '</span><button type="button" class="btn btn-ghost btn-sm" aria-label="Xem chi tiết War của thành viên">Chi tiết War</button>' +
+        '<a class="btn btn-ghost btn-sm btn-war2-link" href="https://royaleapi.com/player/' + encodeURIComponent(String(m.tag || '').replace('#', '')) + '#cw2-history-chart" target="_blank" rel="noopener noreferrer" aria-label="Mở lịch sử War 2 của thành viên trên RoyaleAPI" title="Mở lịch sử Clan Wars 2 trên RoyaleAPI">War 2 ↗</a>' +
+        '</div><span class="sr-only">' + String(m.reason || '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;') + '</span></td>' +
       '</tr>';
   }).join('');
+  tbody.querySelectorAll('.btn-war2-link').forEach(link => {
+    link.addEventListener('click', e => e.stopPropagation());
+  });
   tbody.querySelectorAll('.member-row-clickable').forEach(tr => {
     tr.addEventListener('click', () => {
       selectedMemberTag = tr.dataset.tag;
@@ -964,8 +969,8 @@ renderCW2Panel = function(m) {
   _prevRenderCW2WithLink(m);
   const pLink = document.getElementById('cw2-clan-analytics-link');
   if (pLink && m?.tag) {
-    pLink.href = 'https://royaleapi.com/player/' + m.tag.replace('#', '');
-    pLink.textContent = 'Hồ Sơ Cá Nhân ↗';
+    pLink.href = 'https://royaleapi.com/player/' + m.tag.replace('#', '') + '#cw2-history-chart';
+    pLink.textContent = 'Mở War 2 ↗';
   }
 };
 
