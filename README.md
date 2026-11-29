@@ -30,6 +30,7 @@ prior-clan records before a newcomer's 30-battle log rolls over, checks
 WarStats with ClanSnitch as fallback, then publishes only the public audit
 JSON on the `war-audit-data` branch without changing the Pages deployment source.
 To inspect the same data locally, run `node scripts/audit-prior-clan-war.cjs --previous prior-clan-war-data.json`.
+An optional silent local Windows job (`scripts/local-prior-clan-sync.cjs` launched via `scripts/run-hidden.vbs`) can also run hourly: it never launches Chrome, only queries an already-running Chrome profile via the local CodexPro bridge when a newcomer's 30-battle log rolled over, verifies the former clan's official WarStats `riverRaceLog`, and publishes only when data changes.
 
 The dashboard falls back to the bundled `prior-clan-war-data.json` when the
 published audit cannot be read. A provider can also supply a newer

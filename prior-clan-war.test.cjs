@@ -186,3 +186,65 @@ test('roster and CW2 panel include direct RoyaleAPI War 2 links', () => {
   assert.match(app, /#cw2-history-chart/);
   assert.match(app, /Mở War 2 ↗/);
 });
+
+test('local sync extracts RoyaleAPI prior clan and verifies official WarStats race bounds', () => {
+  const {
+    extractPriorClanCandidateFromRoyaleApi,
+    buildWarStatsMembershipForPriorClan,
+    stableMembersFingerprint
+  } = require('./scripts/local-prior-clan-sync.cjs');
+  const candidate = extractPriorClanCandidateFromRoyaleApi({
+    clanHistory: {
+      history: [
+        { clan: { tag: 'GYQJL9GV', name: 'WinterTime' }, timestamp: '2026-11-29T11:00:00Z' },
+        { clan: { tag: 'GJUGC82P', name: 'Lalalaland 3.0' }, timestamp: '2026-11-11T03:46:52Z' }
+      ]
+    }
+  }, current);
+  assert.equal(candidate.clanTag, '#GJUGC82P');
+  assert.equal(candidate.clanName, 'Lalalaland 3.0');
+
+  const race = (day, sectionIndex, participants) => ({
+    seasonId: 138,
+    sectionIndex,
+    createdDate: `202611${day}T094205.000Z`,
+    standings: [{ clan: { tag: '#GJUGC82P', name: 'Lalalaland 3.0', participants } }]
+  });
+  const stream = JSON.stringify({
+    riverRaceLog: {
+      items: [
+        race(23, 2, [{ tag: '#VJ0Q00JPL', decksUsed: 0 }]),
+        race(16, 1, [{ tag: '#VJ0Q00JPL', decksUsed: 0 }]),
+        race('09', 0, [{ tag: '#VJ0Q00JPL', decksUsed: 0 }])
+      ]
+    },
+    meta: { source: 'official-api' }
+  });
+  const verified = buildWarStatsMembershipForPriorClan(
+    stream, '#GJUGC82P', 'Lalalaland 3.0', '#VJ0Q00JPL', '2026-11-28T03:27:53.000Z', candidate.observedAt
+  );
+  assert.ok(verified);
+  assert.equal(verified.wars.length, 2);
+  assert.deepEqual(verified.wars.map(w => w.decks), [0, 0]);
+  const evaluated = evaluate({
+    tag: '#VJ0Q00JPL',
+    currentClanTag: current,
+    trackerStatus: 'Mới vào',
+    priorClanAuditAsOf: '2026-11-29T12:00:00Z',
+    cw2History: [],
+    priorClanWar: {
+      memberTag: '#VJ0Q00JPL',
+      currentClanTag: current,
+      checkedAt: '2026-11-29T11:30:00Z',
+      source: 'WarStats mirrored Clash Royale API',
+      ...verified.membership,
+      wars: verified.wars
+    }
+  });
+  assert.equal(evaluated.status, 'warning');
+  assert.equal(evaluated.priorClanKickPriority, true);
+  assert.equal(
+    stableMembersFingerprint({ '#A': { checkedAt: '2026-11-29T01:00:00Z', result: 'x' } }),
+    stableMembersFingerprint({ '#A': { checkedAt: '2026-11-29T02:00:00Z', result: 'x' } })
+  );
+});
