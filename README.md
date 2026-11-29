@@ -24,10 +24,12 @@ records. Only two explicit, verified 0-Deck records before the transfer create a
 priority warning. This does not change Fame averages, set `kick` automatically,
 or infer zero participation from a missing participant.
 
-The **Refresh prior-clan War audit** GitHub workflow runs every four hours and
-can be run manually. It tests the collector, then publishes only the public audit
+The **Refresh prior-clan War audit** GitHub workflow runs every hour and
+can be run manually. It tests the collector, preserves previously verified
+prior-clan records before a newcomer's 30-battle log rolls over, checks
+WarStats with ClanSnitch as fallback, then publishes only the public audit
 JSON on the `war-audit-data` branch without changing the Pages deployment source.
-To inspect the same data locally, run `node scripts/audit-prior-clan-war.cjs`.
+To inspect the same data locally, run `node scripts/audit-prior-clan-war.cjs --previous prior-clan-war-data.json`.
 
 The dashboard falls back to the bundled `prior-clan-war-data.json` when the
 published audit cannot be read. A provider can also supply a newer

@@ -2,7 +2,7 @@ name: Refresh prior-clan War audit
 
 on:
   schedule:
-    - cron: '17 */4 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -27,7 +27,14 @@ jobs:
       - name: Verify and collect public War data
         run: |
           node --test
-          node scripts/audit-prior-clan-war.cjs > "$RUNNER_TEMP/prior-clan-war-data.json"
+          prev_arg=""
+          if [ -n "$(git ls-remote --heads origin refs/heads/war-audit-data)" ]; then
+            git fetch origin refs/heads/war-audit-data:refs/remotes/origin/war-audit-data
+            if git show origin/war-audit-data:prior-clan-war-data.json > "$RUNNER_TEMP/prev-prior-clan-war-data.json" 2>/dev/null; then
+              prev_arg="--previous $RUNNER_TEMP/prev-prior-clan-war-data.json"
+            fi
+          fi
+          node scripts/audit-prior-clan-war.cjs $prev_arg > "$RUNNER_TEMP/prior-clan-war-data.json"
       - name: Publish only the War audit snapshot
         run: |
           branch=war-audit-data

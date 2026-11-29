@@ -1,6 +1,7 @@
 'use strict';
 
 // Read-only collector. Never execute site scripts or infer zero Decks from absence.
+const fs = require('node:fs');
 const { evaluate, isNewJoin } = require('../war-member-evaluation.js');
 const CURRENT = '#GYQJL9GV';
 const DAY = 86_400_000;
@@ -91,7 +92,85 @@ async function fetchChecked(url, json = false) {
   return json ? response.json() : response.text();
 }
 
+function isReusableVerifiedRecord(entry, memberTag, currentTag, nowMs) {
+  if (!entry || entry.memberTag !== memberTag || entry.currentClanTag !== currentTag) return false;
+  if (!TAG.test(entry.clanTag) || entry.clanTag === currentTag || entry.source !== SOURCE) return false;
+  const joined = Date.parse(entry.firstObservedInCurrentAt);
+  const checked = Date.parse(entry.checkedAt);
+  if (!Number.isFinite(joined) || !Number.isFinite(checked)) return false;
+  if (checked > nowMs + 300_000 || nowMs - checked > 14 * DAY || nowMs - joined > 14 * DAY) return false;
+  return Array.isArray(entry.wars) && entry.wars.length > 0;
+}
+
+function mergePreviousAudit(freshMembers, previousAudit, checkedAt, currentTag = CURRENT) {
+  const nowMs = Date.parse(checkedAt);
+  const prevMap = previousAudit?.version === 1 && previousAudit.members && typeof previousAudit.members === 'object'
+    ? previousAudit.members : {};
+  const merged = {};
+  for (const [tag, record] of Object.entries(freshMembers || {})) {
+    const hasFreshVerified = TAG.test(record?.clanTag) && Array.isArray(record?.wars) && record.wars.length > 0;
+    const prev = Object.hasOwn(prevMap, tag) ? prevMap[tag] : null;
+    if (!hasFreshVerified && Number.isFinite(nowMs) && isReusableVerifiedRecord(prev, tag, currentTag, nowMs)) {
+      merged[tag] = prev;
+    } else {
+      merged[tag] = record;
+    }
+  }
+  return merged;
+}
+
+function findPriorClanFromClansnitch(payload, currentTag = CURRENT) {
+  const list = Array.isArray(payload?.clans) ? payload.clans : [];
+  for (const item of list) {
+    const clanTag = item?.clan?.tag;
+    const lastAt = Date.parse(item?.lastBattleAt);
+    if (!TAG.test(clanTag) || clanTag === currentTag || !Number.isFinite(lastAt)) continue;
+    const wars = Array.isArray(item?.history?.wars) ? item.history.wars : [];
+    const confirmedStarts = wars
+      .filter(w => w && w.listed === true && typeof w.start === 'string' && Number.isFinite(Date.parse(w.start)))
+      .map(w => Date.parse(w.start));
+    if (!confirmedStarts.length) continue;
+    return {
+      clanTag,
+      clanName: String(item.clan.name || clanTag).slice(0, 64),
+      firstObservedInPriorAt: new Date(Math.min(...confirmedStarts)).toISOString(),
+      lastObservedInPriorAt: new Date(lastAt).toISOString(),
+      firstObservedInCurrentAt: null
+    };
+  }
+  return null;
+}
+
+function earliestBattleInCurrent(battles, memberTag, currentTag = CURRENT) {
+  const times = (Array.isArray(battles) ? battles : []).flatMap(b => {
+    const row = b?.team?.find?.(player => player.tag === memberTag);
+    const at = apiTime(b?.battleTime);
+    return row?.clan?.tag === currentTag && at != null ? [at] : [];
+  });
+  return times.length ? new Date(Math.min(...times)).toISOString() : null;
+}
+
+async function fetchPlayerBattlelog(tagNoHash) {
+  try {
+    const data = await fetchChecked(`https://www.warstats.info/api/player/${tagNoHash}`, true);
+    if (Array.isArray(data?.battlelog)) return data.battlelog;
+  } catch {}
+  const profile = readRsc(await fetchChecked(`https://www.warstats.info/player/${tagNoHash}`));
+  return valueAfter(profile, 'battlelog');
+}
+
+function parsePreviousArg(argv) {
+  const idx = argv.indexOf('--previous');
+  if (idx < 0 || !argv[idx + 1]) return null;
+  try {
+    return JSON.parse(fs.readFileSync(argv[idx + 1], 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
 async function main() {
+  const previousAudit = parsePreviousArg(process.argv.slice(2));
   const live = await fetchChecked('https://codexpro.muatenmien.store/api/royale-proxy/clans/%23GYQJL9GV', true);
   validateRoster(live);
   const checkedAt = new Date().toISOString();
@@ -100,9 +179,21 @@ async function main() {
   for (const member of live.members.filter(m => TAG.test(m.tag) && isNewJoin(m) && evaluate(m).status === 'unknown')) {
     const record = { memberTag: member.tag, currentClanTag: CURRENT, checkedAt };
     try {
-      const profile = readRsc(await fetchChecked(`https://www.warstats.info/player/${member.tag.slice(1)}`));
-      const log = valueAfter(profile, 'battlelog');
-      const membership = findPriorClan(log, member.tag);
+      const log = await fetchPlayerBattlelog(member.tag.slice(1));
+      let membership = findPriorClan(log, member.tag);
+      if (!membership) {
+        try {
+          const snitch = await fetchChecked(
+            `https://clansnitch.com/api/earlier-clans?player=${encodeURIComponent(member.tag)}&clan=${encodeURIComponent(CURRENT)}`,
+            true
+          );
+          const fallback = findPriorClanFromClansnitch(snitch, CURRENT);
+          const joinedAt = earliestBattleInCurrent(log, member.tag, CURRENT);
+          if (fallback && joinedAt && Date.parse(fallback.lastObservedInPriorAt) < Date.parse(joinedAt)) {
+            membership = { ...fallback, firstObservedInCurrentAt: joinedAt };
+          }
+        } catch {}
+      }
       if (!membership) { members[member.tag] = { ...record, result: 'prior-clan-unverified' }; continue; }
       if (Date.parse(checkedAt) - Date.parse(membership.firstObservedInCurrentAt) > 14 * DAY) {
         members[member.tag] = { ...record, result: 'prior-clan-unverified' }; continue;
@@ -115,11 +206,12 @@ async function main() {
       members[member.tag] = { ...record, result: 'source-unavailable' };
     }
   }
-  const records = Object.values(members);
+  const mergedMembers = mergePreviousAudit(members, previousAudit, checkedAt, CURRENT);
+  const records = Object.values(mergedMembers);
   if (records.length && records.every(m => m.result === 'source-unavailable')) {
     throw new Error('WarStats is unavailable for all candidates; leaving the previous audit in place');
   }
-  console.log(JSON.stringify({ version: 1, checkedAt, members }, null, 2));
+  console.log(JSON.stringify({ version: 1, checkedAt, members: mergedMembers }, null, 2));
 }
 
 function validateRoster(live, now = Date.now()) {
@@ -132,5 +224,8 @@ function validateRoster(live, now = Date.now()) {
   }
 }
 
-module.exports = { readRsc, valueAfter, findPriorClan, recentPriorRaces, validateRoster };
+module.exports = {
+  readRsc, valueAfter, findPriorClan, recentPriorRaces, validateRoster,
+  mergePreviousAudit, findPriorClanFromClansnitch, earliestBattleInCurrent
+};
 if (require.main === module) main().catch(error => { console.error(error.message); process.exitCode = 1; });

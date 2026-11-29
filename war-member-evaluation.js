@@ -21,9 +21,9 @@
     if (!Number.isFinite(at) || !Number.isFinite(checked) || checked > at + 300_000 || at - checked > 14 * DAY) {
       return unknown('Dữ liệu kiểm tra clan trước đã cũ hoặc chưa xác minh được thời điểm.');
     }
-    if (evidence.result === 'source-unavailable') return unknown('Chưa lấy được lịch sử War ở clan trước.');
+    if (evidence.result === 'source-unavailable') return unknown('Chưa lấy được lịch sử War ở clan trước · Để diện cần xem xét.');
     if (!tagPattern.test(evidence.clanTag) || evidence.clanTag === currentTag || evidence.source !== evidenceSource) {
-      return unknown('Chưa xác minh được clan trước của thành viên này.');
+      return unknown('Chưa rõ clan trước (API chỉ lưu ~30 trận gần nhất) · Để diện cần xem xét.');
     }
     const joined = isoTime(evidence.firstObservedInCurrentAt);
     const firstOld = isoTime(evidence.firstObservedInPriorAt);

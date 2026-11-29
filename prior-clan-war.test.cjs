@@ -1,7 +1,10 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { evaluate, kickReviewCandidates } = require('./war-member-evaluation.js');
-const { findPriorClan, recentPriorRaces, validateRoster } = require('./scripts/audit-prior-clan-war.cjs');
+const {
+  findPriorClan, recentPriorRaces, validateRoster,
+  mergePreviousAudit, findPriorClanFromClansnitch, earliestBattleInCurrent
+} = require('./scripts/audit-prior-clan-war.cjs');
 
 const current = '#GYQJL9GV', former = '#G8LC2QJV', memberTag = '#V209R0C02';
 const auditTime = '2026-11-29T10:00:00Z';
@@ -114,4 +117,48 @@ test('clan payload adds the warning to the right member and does not count it as
     priorClanWarAudit: { version: 1, members: { [memberTag]: a.priorClanWar } },
     members: [{ tag: memberTag, trackerStatus: 'Mới vào', cw2History: [] }] });
   assert.equal(refreshed.members[0].warEvaluation.priorClanKickPriority, true);
+});
+
+test('mergePreviousAudit preserves verified prior-clan data after battlelog rolls over', () => {
+  const a = member();
+  const prev = { version: 1, checkedAt: '2026-11-28T10:00:00Z', members: { [memberTag]: { ...a.priorClanWar, checkedAt: '2026-11-28T10:00:00Z' } } };
+  const fresh = {
+    [memberTag]: { memberTag, currentClanTag: current, checkedAt: auditTime, result: 'prior-clan-unverified' },
+    '#8VUGY0VQR': { memberTag: '#8VUGY0VQR', currentClanTag: current, checkedAt: auditTime, result: 'prior-clan-unverified' }
+  };
+  const merged = mergePreviousAudit(fresh, prev, auditTime, current);
+  assert.equal(merged[memberTag].clanTag, former);
+  assert.equal(merged[memberTag].wars.length, 2);
+  assert.equal(merged['#8VUGY0VQR'].result, 'prior-clan-unverified');
+  const staleMerged = mergePreviousAudit(fresh, prev, '2026-12-20T10:00:00Z', current);
+  assert.equal(staleMerged[memberTag].result, 'prior-clan-unverified');
+});
+
+test('ClanSnitch fallback extracts verified prior clan bounds without fabricating join time', () => {
+  const fallback = findPriorClanFromClansnitch({
+    clans: [{
+      clan: { tag: former, name: 'VIET NAM NO.1' },
+      lastBattleAt: '2026-11-25T14:10:44.000Z',
+      history: { wars: [{ start: '2026-11-12T10:00:00.000Z', listed: true }, { start: '2026-11-19T10:00:00.000Z', listed: true }] }
+    }]
+  }, current);
+  assert.equal(fallback.clanTag, former);
+  assert.equal(fallback.firstObservedInPriorAt, '2026-11-12T10:00:00.000Z');
+  assert.equal(fallback.lastObservedInPriorAt, '2026-11-25T14:10:44.000Z');
+  assert.equal(earliestBattleInCurrent([
+    { battleTime: '20261129T080000.000Z', team: [{ tag: memberTag, clan: { tag: current } }] },
+    { battleTime: '20261127T105622.000Z', team: [{ tag: memberTag, clan: { tag: current } }] }
+  ], memberTag, current), '2026-11-27T10:56:22.000Z');
+});
+
+test('unverified prior clan stays unknown and clearly indicates review needed', () => {
+  const unverified = {
+    tag: '#8VUGY0VQR', currentClanTag: current, trackerStatus: 'Mới vào', priorClanAuditAsOf: auditTime,
+    cw2History: [],
+    priorClanWar: { memberTag: '#8VUGY0VQR', currentClanTag: current, checkedAt: auditTime, result: 'prior-clan-unverified' }
+  };
+  const result = evaluate(unverified);
+  assert.equal(result.status, 'unknown');
+  assert.equal(result.priorClanKickPriority, false);
+  assert.match(result.priorClanReview.summary, /cần xem xét/i);
 });

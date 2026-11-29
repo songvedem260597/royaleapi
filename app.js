@@ -571,7 +571,7 @@ function renderTable(clan) {
     const priorClanWar = !oldClan ? '' :
       '<span class="war-row-source" data-war-source="prior-clan"><strong>Clan cũ:</strong> ' +
       (oldWars.length ? oldWars.map(w => '<span class="war-row-race">' + w.decks + ' deck (' + w.date.slice(0, 5) + ')</span>').join(' · ')
-        : 'Chưa xác minh') + '</span>';
+        : 'Chưa rõ · Cần xem xét') + '</span>';
     return '<tr class="member-row-clickable' + (m.tag === selectedMemberTag ? ' member-row-active' : '') + '" data-tag="' + m.tag + '">' +
       '<td>' + (i + 1) + '</td>' +
       '<td><strong>' + m.name + '</strong> <span class="tag-mono">' + m.tag + '</span></td>' +
