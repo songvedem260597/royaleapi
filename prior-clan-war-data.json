@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "checkedAt": "2026-11-29T11:23:52.039Z",
+  "checkedAt": "2026-11-29T11:33:00.000Z",
   "members": {
     "#V209R0C02": {
       "memberTag": "#V209R0C02",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-11-29T11:23:52.039Z",
+      "checkedAt": "2026-11-29T11:33:00.000Z",
       "clanTag": "#G8LC2QJV",
       "clanName": "VIET NAM NO.1",
       "firstObservedInPriorAt": "2026-10-09T23:40:28.000Z",
@@ -32,14 +32,35 @@
     "#8VUGY0VQR": {
       "memberTag": "#8VUGY0VQR",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-11-29T11:23:52.039Z",
+      "checkedAt": "2026-11-29T11:33:00.000Z",
       "result": "prior-clan-unverified"
     },
     "#VJ0Q00JPL": {
       "memberTag": "#VJ0Q00JPL",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-11-29T11:23:52.039Z",
-      "result": "prior-clan-unverified"
+      "checkedAt": "2026-11-29T11:33:00.000Z",
+      "clanTag": "#GJUGC82P",
+      "clanName": "Lalalaland 3.0",
+      "firstObservedInPriorAt": "2026-11-09T09:42:06.000Z",
+      "lastObservedInPriorAt": "2026-11-23T09:42:05.000Z",
+      "firstObservedInCurrentAt": "2026-11-28T03:27:53.000Z",
+      "source": "WarStats mirrored Clash Royale API",
+      "wars": [
+        {
+          "season": "138-3",
+          "endedAt": "2026-11-23T09:42:05.000Z",
+          "decks": 0,
+          "recordedInWarLog": true,
+          "decksVerified": true
+        },
+        {
+          "season": "138-2",
+          "endedAt": "2026-11-16T09:42:05.000Z",
+          "decks": 0,
+          "recordedInWarLog": true,
+          "decksVerified": true
+        }
+      ]
     }
   }
 }
