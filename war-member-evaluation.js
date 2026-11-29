@@ -46,7 +46,7 @@
     }
     const priority = newest.decks === 0 && older.decks === 0;
     const dates = rows.map(r => r.endedAt.slice(0, 10).split('-').reverse().join('/'));
-    return { ...context, priority,
+    return { ...context, priority, verifiedWars: rows.map((row, i) => ({ date: dates[i], decks: row.decks })),
       summary: `Clan trước: ${club} · ${dates[1]}: ${older.decks} Deck · ${dates[0]}: ${newest.decks} Deck.` +
         (priority ? ' Ưu tiên theo dõi/xét Kick; Leader kiểm tra lại nghỉ phép trước khi quyết định.' : '') };
   }

@@ -1492,6 +1492,9 @@ a.meta-pill-copy-deck:focus-visible {
 .kick-output li { padding-left: 14px; position: relative; }
 .prior-clan-war-note { flex: 1 0 100%; margin: 8px 0 0; line-height: 1.45; }
 .prior-clan-war-note a { white-space: normal; }
+.war-row-source { display: block; line-height: 1.45; }
+.war-row-source + .war-row-source { margin-top: 4px; }
+.war-row-race { display: inline-block; white-space: nowrap; }
 .kick-output li::before {
   content: "";
   position: absolute;

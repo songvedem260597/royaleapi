@@ -548,20 +548,36 @@ function renderTable(clan) {
   rows.sort((a, b) => ((b[sortBy] ?? -1) - (a[sortBy] ?? -1)) || String(a.tag).localeCompare(String(b.tag)));
   tbody.innerHTML = rows.map((m, i) => {
     const pct = Number.isFinite(m.score) ? m.score : null;
-    const observedDecks = (m.cw2History || []).filter(h => h.decksVerified).reduce((sum, h) => sum + h.decks, 0);
+    const verifiedDeckCount = h => h.recordedInWarLog === true && h.decksVerified === true && h.decks != null && h.decks !== '' &&
+      Number.isInteger(Number(h.decks)) && Number(h.decks) >= 0;
+    const verifiedDeckRows = (m.cw2History || []).filter(verifiedDeckCount);
+    const observedDecks = verifiedDeckRows.reduce((sum, h) => sum + Number(h.decks), 0);
     const decks = (m.cw2History || []).slice(0, 8).map(h => {
-      const d = h.decksVerified ? h.decks : null;
+      const d = verifiedDeckCount(h) ? Number(h.decks) : null;
       return '<span class="deck-pill ' +
         (d == null ? 'deck-unknown' : d >= 16 ? 'deck-full' : d >= 8 ? 'deck-mid' : d > 0 ? 'deck-low' : 'deck-zero') +
         '" title="' + h.season + ': ' + (d == null ? 'Chưa có Deck xác minh' : d + ' Deck War Log') +
         '">' + (d == null ? '—' : d) + '</span>';
     }).join('');
+    const hasWintertimeWar = verifiedDeckRows.length > 0 || (m.warEvaluation?.averagedWarWeeks || 0) > 0;
+    const oldClan = m.warEvaluation?.priorClanReview;
+    const oldWars = oldClan?.verifiedWars || [];
+    const wintertimeWar = hasWintertimeWar
+      ? '<strong>🏅 ' + (m.latestFame == null ? '—' : m.latestFame.toLocaleString('en-US')) + ' Fame kỳ ' + (m.warEvaluation?.latestSeason || '—') + '</strong> ' +
+        '<small>(' + (verifiedDeckRows.length ? observedDecks + ' Deck đã xác minh / ' + verifiedDeckRows.length + ' kỳ' : 'Chưa xác minh số deck') +
+        ' · War ' + (m.warParticipation == null ? '—' : m.warParticipation + '%') + ')</small>' +
+        '<div class="deck-mini-list">' + decks + '</div>'
+      : '<span class="war-row-source" data-war-source="wintertime"><strong>WinterTime:</strong> Chưa có bản ghi War</span>';
+    const priorClanWar = !oldClan ? '' :
+      '<span class="war-row-source" data-war-source="prior-clan"><strong>Clan cũ:</strong> ' +
+      (oldWars.length ? oldWars.map(w => '<span class="war-row-race">' + w.decks + ' deck (' + w.date.slice(0, 5) + ')</span>').join(' · ')
+        : 'Chưa xác minh') + '</span>';
     return '<tr class="member-row-clickable' + (m.tag === selectedMemberTag ? ' member-row-active' : '') + '" data-tag="' + m.tag + '">' +
       '<td>' + (i + 1) + '</td>' +
       '<td><strong>' + m.name + '</strong> <span class="tag-mono">' + m.tag + '</span></td>' +
       '<td><span class="role-badge">' + m.roleLabel + '</span>' + (m.rankReview?.status === 'promote' ? ' <span class="rank-mini rank-mini-promote" title="Đề xuất thăng lên Trưởng lão">↑ Xét thăng</span>' : m.rankReview?.status === 'demote' ? ' <span class="rank-mini rank-mini-demote" title="Cảnh báo xét giáng về Thành viên">↓ Xét giáng</span>' : '') + '</td>' +
       '<td>🏆 ' + m.trophies + '</td>' +
-      '<td><strong>🏅 ' + (m.latestFame == null ? '—' : m.latestFame.toLocaleString('en-US')) + ' Fame kỳ ' + (m.warEvaluation?.latestSeason || '—') + '</strong> <small>(' + observedDecks + ' Deck đã xác minh / ' + (m.verifiedWarWeeks || 0) + ' kỳ · War ' + (m.warParticipation == null ? '—' : m.warParticipation + '%') + ')</small><div class="deck-mini-list">' + decks + '</div></td>' +
+      '<td>' + wintertimeWar + priorClanWar + '</td>' +
       '<td>' + m.donations + ' / ' + (m.donationsReceived || 0) + '</td>' +
       '<td><div class="score-bar"><div class="score-fill" style="width:' + (pct == null ? 0 : pct) + '%"></div></div><small>' + (pct == null ? '—' : pct + '/100') + '</small></td>' +
       '<td><div class="cell-eval">' + statusBadge(m.status, m) +

@@ -22,6 +22,9 @@ test('two confirmed zero Deck races in former clan warn only and prioritize manu
   assert.equal(result.twoVerifiedZeroDecks, false);
   assert.equal(result.averageFame, null);
   assert.equal(result.decisionRequiresOfficer, true);
+  assert.deepEqual(result.priorClanReview.verifiedWars, [
+    { date: '23/11/2026', decks: 0 }, { date: '16/11/2026', decks: 0 }
+  ]);
   assert.match(result.reason, /16\/11\/2026: 0 Deck.*23\/11\/2026: 0 Deck/);
   const regular = { tag: '#2LL9V9088', status: 'kick' };
   const priority = { ...m, status: result.status, warEvaluation: result };
@@ -46,6 +49,7 @@ test('missing, stale, wrong-player or non-consecutive history never counts as 0 
     change(m.priorClanWar);
     assert.equal(evaluate(m).status, 'unknown');
     assert.equal(evaluate(m).priorClanKickPriority, false);
+    assert.equal(evaluate(m).priorClanReview.verifiedWars, undefined);
   }
 });
 
@@ -54,6 +58,7 @@ test('one played War, a member who is not new, or known WinterTime Fame is not f
   played.priorClanWar.wars[0].decks = 16;
   assert.equal(evaluate(played).status, 'unknown');
   assert.match(evaluate(played).priorClanReview.summary, /16 Deck/);
+  assert.equal(evaluate(played).priorClanReview.verifiedWars[0].decks, 16);
   assert.equal(evaluate({ ...member(), trackerStatus: 'Đáng tin' }).priorClanKickPriority, false);
   const known = { ...member(), cw2History: [{ fame: 2000, fameVerified: true, recordedInWarLog: true }] };
   assert.equal(evaluate(known).status, 'good');
