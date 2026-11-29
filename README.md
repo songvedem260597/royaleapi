@@ -24,9 +24,13 @@ records. Only two explicit, verified 0-Deck records before the transfer create a
 priority warning. This does not change Fame averages, set `kick` automatically,
 or infer zero participation from a missing participant.
 
-Run `node scripts/audit-prior-clan-war.cjs` to refresh the audit, then update
-`prior-clan-war-data.json` with the output. This read-only collector uses the live
-WinterTime roster and public WarStats pages. A provider can also send a
-`priorClanWarAudit` object of the same shape in the clan payload. If the sources
-are incomplete, cannot establish the previous clan, or the audit is stale, no
-priority warning is shown. The member's War detail lists the evidence and source.
+The **Refresh prior-clan War audit** GitHub workflow runs every four hours and
+can be run manually. It tests the collector, then publishes only the public audit
+JSON on the `war-audit-data` branch without changing the Pages deployment source.
+To inspect the same data locally, run `node scripts/audit-prior-clan-war.cjs`.
+
+The dashboard falls back to the bundled `prior-clan-war-data.json` when the
+published audit cannot be read. A provider can also supply a newer
+`priorClanWarAudit` in the clan payload. Missing or stale evidence and an offline
+roster do not create a priority warning. The member's War detail lists the
+evidence and source.

@@ -202,7 +202,7 @@ window.ClanAnalytics.analyzeClan = function(d) {
   const audit = d?.priorClanWarAudit?.version === 1 ? d.priorClanWarAudit.members : null;
   c.members = raw.map(m => window.ClanAnalytics.analyzeMember({ ...m,
     currentClanTag: c.tag,
-    priorClanAuditAsOf: d?.updatedAt ?? m.priorClanAuditAsOf,
+    priorClanAuditAsOf: d?.priorClanAuditAsOf ?? d?.updatedAt ?? m.priorClanAuditAsOf,
     priorClanWar: m.priorClanWar ?? (audit && Object.hasOwn(audit, m.tag) ? audit[m.tag] : null)
   }));
   c.counts = { total: c.members.length, good: 0, warning: 0, kick: 0 };

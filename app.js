@@ -1097,19 +1097,29 @@ renderSummary = function(clan) {
 };
 render();
 let priorClanAuditPromise, priorClanAuditFetchedAt = 0;
-function loadPriorClanWarAudit() {
+const priorClanAuditUrl = 'https://raw.githubusercontent.com/songvedem260597/royaleapi/war-audit-data/prior-clan-war-data.json';
+function priorClanAuditTimestamp(audit, now = Date.now()) {
+  const at = Date.parse(audit?.checkedAt);
+  return audit?.version === 1 && audit.members && typeof audit.members === 'object' && !Array.isArray(audit.members) &&
+    Number.isFinite(at) && at <= now + 300_000 && now - at <= 14 * 86_400_000 ? at : -Infinity;
+}
+function loadPriorClanWarAudit(isExternalHost) {
   if (!priorClanAuditPromise || Date.now() - priorClanAuditFetchedAt >= 300_000) {
     priorClanAuditFetchedAt = Date.now();
-    priorClanAuditPromise = fetch('./prior-clan-war-data.json', { cache: 'no-cache', signal: AbortSignal.timeout(5000) })
-      .then(response => response.ok ? response.json() : null)
-      .catch(() => null);
+    const read = url => fetch(url, { cache: 'no-cache', signal: AbortSignal.timeout(3500) })
+      .then(response => response.ok ? response.json() : null).catch(() => null);
+    const bundled = read('./prior-clan-war-data.json');
+    priorClanAuditPromise = isExternalHost ? read(priorClanAuditUrl).then(async latest => {
+      const fallback = await bundled;
+      return priorClanAuditTimestamp(latest) >= priorClanAuditTimestamp(fallback) ? latest : fallback;
+    }) : bundled;
   }
   return priorClanAuditPromise;
 }
 fetchClan = async function() {
   const ts = Date.now();
-  const priorAudit = loadPriorClanWarAudit();
   const isExternalHost = typeof location !== 'undefined' && (location.hostname === 'wintertime.site' || location.hostname === 'www.wintertime.site' || location.hostname === 'wintertime.muatenmien.store' || location.hostname.endsWith('.github.io'));
+  const priorAudit = loadPriorClanWarAudit(isExternalHost);
   const urls = isExternalHost
     ? [
         'https://codexpro.muatenmien.store/api/royale-proxy/clans/%23GYQJL9GV?t=' + ts,
@@ -1126,13 +1136,20 @@ fetchClan = async function() {
       if (r.ok) {
         const d = await r.json();
         if (d && Array.isArray(d.members) && d.members.length) {
-          currentClan = CA.analyzeClan({ ...d, priorClanWarAudit: d.priorClanWarAudit ?? await priorAudit });
+          const isFallbackRoster = u.includes('wintertime-data.json');
+          const audit = isFallbackRoster ? null : await priorAudit;
+          const asOf = Date.now();
+          const availableAudit = priorClanAuditTimestamp(audit, asOf) > -Infinity ? audit : null;
+          const providerAudit = priorClanAuditTimestamp(d.priorClanWarAudit, asOf) > priorClanAuditTimestamp(availableAudit, asOf)
+            ? d.priorClanWarAudit : availableAudit;
+          currentClan = CA.analyzeClan({ ...d, priorClanAuditAsOf: new Date(asOf).toISOString(),
+            priorClanWarAudit: isFallbackRoster ? null : providerAudit });
           lastUpdated = new Date();
           saveClanDatabase(currentClan);
           render();
           renderMetaDecks();
           const warDate = d.warSeasonsMeta?.[0]?.date;
-          const fallback = u.includes('wintertime-data.json');
+          const fallback = isFallbackRoster;
           const stale = !isLatestCompletedWarWeek(warDate);
           updateLastUpdatedUI(lastUpdated, {
             warDate, fallback, stale,

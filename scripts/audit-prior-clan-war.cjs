@@ -93,7 +93,7 @@ async function fetchChecked(url, json = false) {
 
 async function main() {
   const live = await fetchChecked('https://codexpro.muatenmien.store/api/royale-proxy/clans/%23GYQJL9GV', true);
-  if (live.tag !== CURRENT || !Array.isArray(live.members)) throw new Error('Unexpected roster response');
+  validateRoster(live);
   const checkedAt = new Date().toISOString();
   const clanSources = new Map();
   const members = {};
@@ -115,8 +115,22 @@ async function main() {
       members[member.tag] = { ...record, result: 'source-unavailable' };
     }
   }
+  const records = Object.values(members);
+  if (records.length && records.every(m => m.result === 'source-unavailable')) {
+    throw new Error('WarStats is unavailable for all candidates; leaving the previous audit in place');
+  }
   console.log(JSON.stringify({ version: 1, checkedAt, members }, null, 2));
 }
 
-module.exports = { readRsc, valueAfter, findPriorClan, recentPriorRaces };
+function validateRoster(live, now = Date.now()) {
+  if (live?.tag !== CURRENT || !Array.isArray(live.members) || !live.members.length || live.members.length > 50) {
+    throw new Error('Unexpected roster response');
+  }
+  const recorded = Date.parse(live.updatedAt);
+  if (!Number.isFinite(recorded) || recorded > now + 300_000 || now - recorded > 6 * 3_600_000) {
+    throw new Error('Roster is stale; leaving the previous audit in place');
+  }
+}
+
+module.exports = { readRsc, valueAfter, findPriorClan, recentPriorRaces, validateRoster };
 if (require.main === module) main().catch(error => { console.error(error.message); process.exitCode = 1; });

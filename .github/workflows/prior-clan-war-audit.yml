@@ -1,0 +1,47 @@
+name: Refresh prior-clan War audit
+
+on:
+  schedule:
+    - cron: '17 */4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prior-clan-war-audit
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Verify and collect public War data
+        run: |
+          node --test
+          node scripts/audit-prior-clan-war.cjs > "$RUNNER_TEMP/prior-clan-war-data.json"
+      - name: Publish only the War audit snapshot
+        run: |
+          branch=war-audit-data
+          if [ -n "$(git ls-remote --heads origin "refs/heads/$branch")" ]; then
+            git fetch origin "refs/heads/$branch:refs/remotes/origin/$branch"
+            git switch -c "$branch" --track "origin/$branch"
+          else
+            git switch --orphan "$branch"
+          fi
+          cp "$RUNNER_TEMP/prior-clan-war-data.json" prior-clan-war-data.json
+          git add -- prior-clan-war-data.json
+          if ! git diff --cached --quiet; then
+            git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Refresh verified prior-clan War data"
+            git push origin "HEAD:refs/heads/$branch"
+          fi

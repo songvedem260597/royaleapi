@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { evaluate, kickReviewCandidates } = require('./war-member-evaluation.js');
-const { findPriorClan, recentPriorRaces } = require('./scripts/audit-prior-clan-war.cjs');
+const { findPriorClan, recentPriorRaces, validateRoster } = require('./scripts/audit-prior-clan-war.cjs');
 
 const current = '#GYQJL9GV', former = '#G8LC2QJV', memberTag = '#V209R0C02';
 const auditTime = '2026-11-29T10:00:00Z';
@@ -78,6 +78,16 @@ test('collector uses the player’s team (not opponent clan) and preserves absen
   assert.deepEqual(wars.map(w => [w.season, w.decks, w.recordedInWarLog]), [['138-3', null, false], ['138-2', 0, true]]);
 });
 
+test('scheduled audit refuses an empty, wrong-clan, or stale roster', () => {
+  const roster = { tag: current, updatedAt: auditTime, members: [{ tag: memberTag }] };
+  const now = Date.parse(auditTime);
+  assert.doesNotThrow(() => validateRoster(roster, now));
+  assert.throws(() => validateRoster({ ...roster, members: [] }, now), /Unexpected roster/);
+  assert.throws(() => validateRoster({ ...roster, tag: former }, now), /Unexpected roster/);
+  assert.throws(() => validateRoster(roster, now + 7 * 3_600_000), /stale/);
+  assert.throws(() => validateRoster(roster, now - 10 * 60_000), /stale/);
+});
+
 test('clan payload adds the warning to the right member and does not count it as a kick', () => {
   const fs = require('node:fs');
   const vm = require('node:vm');
@@ -94,4 +104,9 @@ test('clan payload adds the warning to the right member and does not count it as
   assert.equal(result.members[1].status, 'unknown');
   assert.equal(result.counts.warning, 1);
   assert.equal(result.counts.kick, 0);
+  const refreshed = ctx.window.ClanAnalytics.analyzeClan({ tag: current, updatedAt: '2026-11-29T09:00:00Z',
+    priorClanAuditAsOf: auditTime,
+    priorClanWarAudit: { version: 1, members: { [memberTag]: a.priorClanWar } },
+    members: [{ tag: memberTag, trackerStatus: 'Mới vào', cw2History: [] }] });
+  assert.equal(refreshed.members[0].warEvaluation.priorClanKickPriority, true);
 });
