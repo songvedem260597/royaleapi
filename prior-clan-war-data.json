@@ -1,5 +1,33 @@
 {
   "version": 1,
-  "checkedAt": "2026-11-30T13:34:48.781Z",
-  "members": {}
+  "checkedAt": "2026-11-30T17:54:08.267Z",
+  "members": {
+    "#GYJG8RPLG": {
+      "memberTag": "#GYJG8RPLG",
+      "currentClanTag": "#GYQJL9GV",
+      "checkedAt": "2026-11-30T17:54:08.267Z",
+      "clanTag": "#R2CJJCGV",
+      "clanName": "Vietnam newbie",
+      "firstObservedInPriorAt": "2026-11-27T04:04:12.000Z",
+      "lastObservedInPriorAt": "2026-11-30T17:02:22.000Z",
+      "firstObservedInCurrentAt": "2026-11-30T17:15:27.000Z",
+      "source": "WarStats mirrored Clash Royale API",
+      "wars": [
+        {
+          "season": "138-4",
+          "endedAt": "2026-11-30T10:27:09.000Z",
+          "decks": 0,
+          "recordedInWarLog": true,
+          "decksVerified": true
+        },
+        {
+          "season": "138-3",
+          "endedAt": "2026-11-23T11:29:15.000Z",
+          "decks": 0,
+          "recordedInWarLog": true,
+          "decksVerified": true
+        }
+      ]
+    }
+  }
 }
