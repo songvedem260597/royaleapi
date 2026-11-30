@@ -27,29 +27,32 @@ test('member: two verified 8/16 War + Donate yields promotion advisory', () => {
   assert.equal(result.warsVerified, 2);
   assert.match(result.reason, /8\/16 Deck/);
 });
-test('elder: five verified War averaging at least 8/16 retains title', () => {
-  const result = review.evaluate(member('elder', [16, 8, 8, 8, 8], 80));
+test('elder: total above 16 across two latest Wars retains title even with an uneven split', () => {
+  const result = review.evaluate(member('elder', [16, 1], 80));
   assert.equal(result.status, 'retain');
-  assert.equal(result.warsVerified, 5);
-  assert.equal(result.averageDecks, 9.6);
+  assert.equal(result.warsVerified, 2);
+  assert.equal(result.totalDecks, 17);
+  assert.match(result.reason, /17\/32 Deck/);
 });
-test('elder: average below 8/16 across five War or zero Donate warns about demotion', () => {
-  const below = review.evaluate(member('elder', [7, 8, 8, 8, 8], 50));
-  assert.equal(below.averageDecks, 7.8);
+test('elder: totals at or below 16 warn; current Donate does not cause demotion', () => {
+  const below = review.evaluate(member('elder', [7, 8], 50));
+  assert.equal(below.totalDecks, 15);
   assert.equal(below.status, 'demote');
-  assert.equal(review.evaluate(member('elder', [8, 8, 8, 8, 8], 50)).status, 'retain');
-  assert.equal(review.evaluate(member('elder', [16, 16, 16, 16, 16], 0)).status, 'demote');
+  assert.equal(review.evaluate(member('elder', [8, 8], 50)).status, 'demote');
+  assert.equal(review.evaluate(member('elder', [8, 9], 50)).status, 'retain');
+  assert.equal(review.evaluate(member('elder', [16, 16], 0)).status, 'retain');
   assert.equal(review.evaluate(member('member', [7, 16], 50)).status, 'not_eligible');
 });
 test('threshold is per War, not just 16 decks across two War', () => {
   assert.equal(review.evaluate(member('member', [16, 0], 100)).status, 'not_eligible');
   assert.equal(review.evaluate(member('member', [8, 8], 100)).status, 'promote');
 });
-test('do not demote elders with fewer than five verified War weeks', () => {
-  assert.equal(review.evaluate(member('elder', [5, 16, 16], 100)).status, 'unknown');
-  assert.equal(review.evaluate(member('elder', [1, 1, 1, 1], 100)).status, 'unknown');
-  const result = review.evaluate(member('elder', [5, 16, 16, 3, 10], 100));
-  assert.equal(result.averageDecks, 10);
+test('elder: require two verified latest Wars and ignore older results', () => {
+  assert.equal(review.evaluate(member('elder', [16], 100)).status, 'unknown');
+  assert.equal(review.evaluate(member('elder', [], 100)).status, 'unknown');
+  assert.equal(review.evaluate(member('elder', [1, 1, 16, 16, 16], 100)).status, 'demote');
+  const result = review.evaluate(member('elder', [5, 16, 0, 0, 0], 100));
+  assert.equal(result.totalDecks, 21);
   assert.equal(result.status, 'retain');
 });
 test('missing, unverified or out-of-range War never causes rank change', () => {
@@ -64,8 +67,10 @@ test('missing, unverified or out-of-range War never causes rank change', () => {
     assert.equal(review.evaluate({role:'elder',donations:100,cw2History:history}).status, 'unknown');
   }
 });
-test('missing Donate must be unknown rather than zero', () => {
-  assert.equal(review.evaluate(member('elder',[16,16,16,16,16],null)).status, 'unknown');
+test('missing Donate does not block elder retention but remains unknown for promotion', () => {
+  const elder = review.evaluate(member('elder',[16,16],null));
+  assert.equal(elder.status, 'retain');
+  assert.equal(elder.donations, null);
   assert.equal(review.evaluate(member('member',[16,16],undefined)).status, 'promote'); // default donation = 20
   assert.equal(review.evaluate({role:'member',cw2History:member('member',[16,16]).cw2History}).status,'unknown');
 });
@@ -109,7 +114,7 @@ test('no early promotion from an old War when latest is unverified or from a doc
   assert.equal(review.evaluate({role:'member',donations:10,cw2History:rows}).status, 'unknown');
   assert.equal(review.evaluate(member('member', [8, 0], 10)).status, 'not_eligible');
 });
-test('five-week demotion cannot average through missing recent War records', () => {
+test('two-week demotion cannot borrow older results across missing recent War records', () => {
   const rows = member('elder', [0, 0, 0, 0, 0, 0], 100).cw2History;
   rows[1].decksVerified = false;
   assert.equal(review.evaluate({role:'elder',donations:100,cw2History:rows}).status, 'unknown');
@@ -137,8 +142,8 @@ test('existing Kick status remains separate; UI includes dedicated review contro
   assert.match(html,/id="btn-export-kick"/);
   assert.match(html,/id="btn-rank-review"/);
   assert.match(html,/id="rank-review-output"/);
-  assert.match(html,/rank-review\.js\?v=20261117-role-review-v5/);
-  assert.match(html,/rank-review-ui\.js\?v=20261117-role-review-v5/);
+  assert.match(html,/rank-review\.js\?v=20261130-two-war-total-v1/);
+  assert.match(html,/rank-review-ui\.js\?v=20261130-two-war-total-v1/);
   assert.match(html,/rank-review\.css\?v=20261117-role-review-v2/);
   assert.match(analytics,/r\.rankReview = window\.WintertimeRankReview\?\.evaluate\?\./);
   assert.match(app,/rank-mini-promote/);

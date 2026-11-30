@@ -4,14 +4,15 @@
   // Officer advisory only: no automatic promotions or demotions.
   // Promotion requires at least 14 days in the clan, plus War and Donate evidence.
   // One War can be reviewed early only with a verified join date.
-  // Demotion: average of 5 latest fully verified weeks.
+  // Elders retain rank with more than 16 Decks across the latest 2 verified weeks.
   // Unknown entries are never interpreted as zero Decks or a failed War.
   const MIN_DECKS = 8;
   const EXPECTED_DECKS = 16;
   const REQUIRED_WARS = 2; // Promotion: both latest War weeks must hit the threshold.
   const MIN_TENURE_DAYS = 14;
   const DAY_MS = 24 * 60 * 60 * 1000;
-  const DEMOTION_WARS = 5; // Elders: average of the five latest fully verified War weeks.
+  const DEMOTION_WARS = 2;
+  const RETENTION_TOTAL_DECKS = 16; // Strictly greater than 16, across both weeks.
 
   function verifiedDecks(row) {
     if (!row || row.recordedInWarLog !== true || row.warLogAvailable !== true ||
@@ -82,20 +83,20 @@
     });
 
     if (role === 'elder') {
-      // Demotion uses FIVE complete and verified latest weeks, never averages
-      // just 1–4 weeks or fabricates zeroes for gaps.
+      // Use both latest weeks without filling gaps from older results.
+      // Current donations do not establish participation in these completed Wars.
       if (latest.length < DEMOTION_WARS || observed < DEMOTION_WARS) {
-        return unknown('Cần đủ 5 kỳ War gần nhất được xác minh để xét duy trì chức Trưởng lão.');
+        return unknown('Cần đủ 2 kỳ War gần nhất được xác minh để xét duy trì chức Trưởng lão.');
       }
-      const averageDecks = decks.reduce((sum, d) => sum + d, 0) / DEMOTION_WARS;
-      const status = averageDecks < MIN_DECKS || donations === 0 ? 'demote'
-        : donations === null ? 'unknown' : 'retain';
-      const reason = 'TB 5 kỳ War: ' + averageDecks.toFixed(1) + '/16 Deck (' +
-        evidence + ')' + suffix;
+      const totalDecks = decks.reduce((sum, d) => sum + d, 0);
+      const averageDecks = totalDecks / DEMOTION_WARS;
+      const status = totalDecks > RETENTION_TOTAL_DECKS ? 'retain' : 'demote';
+      const reason = 'Tổng 2 kỳ War: ' + totalDecks + '/32 Deck (' +
+        evidence + '). Giữ chức khi tổng >16 Deck; tổng ≤16 Deck cảnh báo xét giáng.' + suffix;
       return {
         status, label: status === 'demote' ? 'Cảnh báo xét giáng cấp'
-          : status === 'retain' ? 'Giữ chức Trưởng lão' : 'Chưa đủ dữ liệu',
-        warsVerified: observed, decks, donations, seasons, averageDecks, reason
+          : 'Giữ chức Trưởng lão',
+        warsVerified: observed, decks, donations, seasons, totalDecks, averageDecks, reason
       };
     }
 
@@ -132,7 +133,7 @@
     return unknown('Chưa đủ 2 kỳ War gần nhất; chỉ xét sớm sau ít nhất 14 ngày ở clan khi ngày gia nhập được xác minh, War gần nhất ≥8/16 và có Donate.');
   }
 
-  const api = { evaluate, MIN_DECKS, EXPECTED_DECKS, REQUIRED_WARS, DEMOTION_WARS, MIN_TENURE_DAYS };
+  const api = { evaluate, MIN_DECKS, EXPECTED_DECKS, REQUIRED_WARS, DEMOTION_WARS, RETENTION_TOTAL_DECKS, MIN_TENURE_DAYS };
   root.WintertimeRankReview = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window === 'undefined' ? globalThis : window);

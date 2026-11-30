@@ -26,6 +26,9 @@ test('rank review button opens a safe panel and refreshes after render', () => {
   assert.equal(panel.hidden,false);
   assert.equal(button.attrs['aria-expanded'],'true');
   assert.match(panel.innerHTML,/Đề xuất lên Trưởng lão/);
+  assert.match(panel.innerHTML,/tổng 2 War gần nhất &gt;16\/32 Deck/);
+  assert.match(panel.innerHTML,/Donate hiện tại không dùng để xét giáng/);
+  assert.doesNotMatch(panel.innerHTML,/TB 5 War|yêu cầu 5 kỳ War/);
   assert.match(panel.innerHTML,/&lt;img onerror=alert\(1\)&gt;/);
   assert.doesNotMatch(panel.innerHTML,/<img onerror/);
   context.currentClan={...fixture,members:[]};
