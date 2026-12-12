@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-12T20:54:10.410Z",
+  "checkedAt": "2026-12-12T21:54:10.601Z",
   "members": {
     "#VP8YP2G8V": {
       "memberTag": "#VP8YP2G8V",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-12T19:54:10.528Z",
+      "checkedAt": "2026-12-12T21:54:10.601Z",
       "clanTag": "#P8QQCCUJ",
       "clanName": "VietNam Vô Địch",
       "firstObservedInPriorAt": "2026-11-06T08:21:12.000Z",
@@ -32,8 +32,8 @@
     "#220G998QJ0": {
       "memberTag": "#220G998QJ0",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-12T20:54:10.410Z",
-      "result": "source-unavailable"
+      "checkedAt": "2026-12-12T21:54:10.601Z",
+      "result": "prior-clan-unverified"
     }
   }
 }
