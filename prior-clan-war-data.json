@@ -1,17 +1,38 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-12T05:52:07.960Z",
+  "checkedAt": "2026-12-12T19:54:10.528Z",
   "members": {
-    "#R0YUY9R08": {
-      "memberTag": "#R0YUY9R08",
+    "#VP8YP2G8V": {
+      "memberTag": "#VP8YP2G8V",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-12T05:52:07.960Z",
-      "result": "prior-clan-unverified"
+      "checkedAt": "2026-12-12T19:54:10.528Z",
+      "clanTag": "#P8QQCCUJ",
+      "clanName": "VietNam Vô Địch",
+      "firstObservedInPriorAt": "2026-11-06T08:21:12.000Z",
+      "lastObservedInPriorAt": "2026-12-11T22:46:36.000Z",
+      "firstObservedInCurrentAt": "2026-12-12T16:31:22.000Z",
+      "source": "WarStats mirrored Clash Royale API",
+      "wars": [
+        {
+          "season": "138-5",
+          "endedAt": "2026-12-07T09:43:04.000Z",
+          "decks": 15,
+          "recordedInWarLog": true,
+          "decksVerified": true
+        },
+        {
+          "season": "138-4",
+          "endedAt": "2026-11-30T09:43:05.000Z",
+          "decks": 12,
+          "recordedInWarLog": true,
+          "decksVerified": true
+        }
+      ]
     },
     "#220G998QJ0": {
       "memberTag": "#220G998QJ0",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-12T05:52:07.960Z",
+      "checkedAt": "2026-12-12T19:54:10.528Z",
       "result": "prior-clan-unverified"
     }
   }
