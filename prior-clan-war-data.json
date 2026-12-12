@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-12T19:54:10.528Z",
+  "checkedAt": "2026-12-12T20:54:10.410Z",
   "members": {
     "#VP8YP2G8V": {
       "memberTag": "#VP8YP2G8V",
@@ -32,8 +32,8 @@
     "#220G998QJ0": {
       "memberTag": "#220G998QJ0",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-12T19:54:10.528Z",
-      "result": "prior-clan-unverified"
+      "checkedAt": "2026-12-12T20:54:10.410Z",
+      "result": "source-unavailable"
     }
   }
 }
