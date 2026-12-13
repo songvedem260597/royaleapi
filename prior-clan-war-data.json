@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-13T09:39:53.448Z",
+  "checkedAt": "2026-12-13T13:54:19.257Z",
   "members": {
     "#VP8YP2G8V": {
       "memberTag": "#VP8YP2G8V",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-13T09:39:53.448Z",
+      "checkedAt": "2026-12-13T13:54:19.257Z",
       "clanTag": "#P8QQCCUJ",
       "clanName": "VietNam Vô Địch",
       "firstObservedInPriorAt": "2026-11-06T08:21:12.000Z",
@@ -32,10 +32,10 @@
     "#2082YPQ8R": {
       "memberTag": "#2082YPQ8R",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-13T09:39:53.448Z",
+      "checkedAt": "2026-12-13T13:54:19.257Z",
       "clanTag": "#G9GJYCVJ",
       "clanName": "CR VN",
-      "firstObservedInPriorAt": "2026-12-12T03:37:45.000Z",
+      "firstObservedInPriorAt": "2026-12-12T03:41:11.000Z",
       "lastObservedInPriorAt": "2026-12-12T08:05:06.000Z",
       "firstObservedInCurrentAt": "2026-12-13T02:58:53.000Z",
       "source": "WarStats mirrored Clash Royale API",
@@ -59,7 +59,7 @@
     "#220G998QJ0": {
       "memberTag": "#220G998QJ0",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-13T09:39:53.448Z",
+      "checkedAt": "2026-12-13T13:54:19.257Z",
       "result": "prior-clan-unverified"
     }
   }
