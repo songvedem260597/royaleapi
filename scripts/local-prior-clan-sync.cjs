@@ -18,13 +18,16 @@ const {
   validateRoster,
   mergePreviousAudit,
   findPriorClanFromClansnitch,
-  earliestBattleInCurrent
+  earliestBattleInCurrent,
+  fetchLiveRosterWithFallback
 } = require('./audit-prior-clan-war.cjs');
+const { fetchLiveClanSnapshot } = require('./build-live-clan-snapshot.cjs');
 
 const CURRENT = '#GYQJL9GV';
 const REPO = 'songvedem260597/royaleapi';
 const AUDIT_BRANCH = 'war-audit-data';
 const AUDIT_FILE = 'prior-clan-war-data.json';
+const LIVE_CLAN_FILE = 'live-clan-data.json';
 const DAY = 86_400_000;
 const TAG = /^#[0289PYLQGRJCUV]{3,12}$/;
 const SOURCE = 'WarStats mirrored Clash Royale API';
@@ -383,11 +386,11 @@ function stableMembersFingerprint(members) {
   return JSON.stringify(clean);
 }
 
-async function fetchRemoteAuditSnapshot() {
+async function fetchRemoteBranchJson(fileName) {
   try {
     const raw = execFileSync(
       'gh',
-      ['api', `repos/${REPO}/contents/${AUDIT_FILE}?ref=${AUDIT_BRANCH}`],
+      ['api', `repos/${REPO}/contents/${fileName}?ref=${AUDIT_BRANCH}`],
       { encoding: 'utf8', timeout: 15_000, stdio: ['ignore', 'pipe', 'pipe'] }
     );
     const meta = JSON.parse(raw);
@@ -398,20 +401,39 @@ async function fetchRemoteAuditSnapshot() {
   }
 }
 
-function publishAuditSnapshot(payloadObj, sha) {
+async function fetchRemoteAuditSnapshot() {
+  return fetchRemoteBranchJson(AUDIT_FILE);
+}
+
+function publishBranchJson(fileName, message, payloadObj, sha) {
   const b64 = Buffer.from(JSON.stringify(payloadObj, null, 2) + '\n', 'utf8').toString('base64');
   const body = JSON.stringify({
-    message: 'Refresh verified prior-clan War data (local sync)',
+    message,
     content: b64,
     branch: AUDIT_BRANCH,
     ...(sha ? { sha } : {})
   });
   const out = execFileSync(
     'gh',
-    ['api', '-X', 'PUT', `repos/${REPO}/contents/${AUDIT_FILE}`, '--input', '-'],
-    { input: body, encoding: 'utf8', timeout: 20_000, stdio: ['pipe', 'pipe', 'pipe'] }
+    ['api', '-X', 'PUT', `repos/${REPO}/contents/${fileName}`, '--input', '-'],
+    { input: body, encoding: 'utf8', timeout: 25_000, stdio: ['pipe', 'pipe', 'pipe'] }
   );
   return JSON.parse(out)?.commit?.sha || null;
+}
+
+function publishAuditSnapshot(payloadObj, sha) {
+  return publishBranchJson(AUDIT_FILE, 'Refresh verified prior-clan War data (local sync)', payloadObj, sha);
+}
+
+function liveRosterFingerprint(roster) {
+  if (!roster || !Array.isArray(roster.members)) return '';
+  return JSON.stringify({
+    season: roster.warSeasonsMeta?.[0]?.season || null,
+    warLogRefreshedAt: roster.warLogRefreshedAt || null,
+    clanScore: roster.clanScore ?? null,
+    clanWarTrophies: roster.clanWarTrophies ?? null,
+    members: roster.members.map(m => [m.tag, m.role, m.trophies, m.donations, m.decksThisWeek, m.warFame])
+  });
 }
 
 async function fetchPlayerBattlelog(tagNoHash) {
@@ -425,7 +447,8 @@ async function fetchPlayerBattlelog(tagNoHash) {
 
 async function runSync({ dryRun = false, ignorePrevious = false } = {}) {
   const remote = ignorePrevious ? { sha: null, data: null } : await fetchRemoteAuditSnapshot();
-  const live = await fetchChecked('https://codexpro.muatenmien.store/api/royale-proxy/clans/%23GYQJL9GV', true);
+  const remoteLive = await fetchRemoteBranchJson(LIVE_CLAN_FILE);
+  const live = await fetchLiveRosterWithFallback();
   validateRoster(live);
 
   const checkedAt = new Date().toISOString();
@@ -527,10 +550,25 @@ async function runSync({ dryRun = false, ignorePrevious = false } = {}) {
   if (!dryRun && changed) {
     publishedSha = publishAuditSnapshot(output, remote.sha);
   }
+  let livePublishedSha = null;
+  try {
+    const freshLive = await fetchLiveClanSnapshot({
+      existingSnapshots: Array.isArray(remoteLive.data?.snapshots) ? remoteLive.data.snapshots : []
+    });
+    const liveChanged = liveRosterFingerprint(freshLive) !== liveRosterFingerprint(remoteLive.data);
+    if (!dryRun && liveChanged) {
+      livePublishedSha = publishBranchJson(
+        LIVE_CLAN_FILE,
+        'Refresh verified live WinterTime clan snapshot (local sync)',
+        freshLive,
+        remoteLive.sha
+      );
+    }
+  } catch {}
   logLine(
-    `candidates=${candidates.length} unresolved=${unresolvedTags.length} chrome=${chromeSummary.reason} changed=${changed} published=${publishedSha || 'skip'}`
+    `candidates=${candidates.length} unresolved=${unresolvedTags.length} chrome=${chromeSummary.reason} changed=${changed} published=${publishedSha || 'skip'} livePublished=${livePublishedSha || 'skip'}`
   );
-  return { output, changed, publishedSha, chromeSummary };
+  return { output, changed, publishedSha, livePublishedSha, chromeSummary };
 }
 
 module.exports = {

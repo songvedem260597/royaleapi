@@ -3,6 +3,7 @@
 // Read-only collector. Never execute site scripts or infer zero Decks from absence.
 const fs = require('node:fs');
 const { evaluate, isNewJoin } = require('../war-member-evaluation.js');
+const { fetchLiveClanSnapshot } = require('./build-live-clan-snapshot.cjs');
 const CURRENT = '#GYQJL9GV';
 const DAY = 86_400_000;
 const TAG = /^#[0289PYLQGRJCUV]{3,12}$/;
@@ -169,9 +170,21 @@ function parsePreviousArg(argv) {
   }
 }
 
+async function fetchLiveRosterWithFallback() {
+  try {
+    const live = await fetchChecked('https://codexpro.muatenmien.store/api/royale-proxy/clans/%23GYQJL9GV', true);
+    validateRoster(live);
+    return live;
+  } catch {
+    const fallback = await fetchLiveClanSnapshot();
+    validateRoster(fallback);
+    return fallback;
+  }
+}
+
 async function main() {
   const previousAudit = parsePreviousArg(process.argv.slice(2));
-  const live = await fetchChecked('https://codexpro.muatenmien.store/api/royale-proxy/clans/%23GYQJL9GV', true);
+  const live = await fetchLiveRosterWithFallback();
   validateRoster(live);
   const checkedAt = new Date().toISOString();
   const clanSources = new Map();
@@ -226,6 +239,7 @@ function validateRoster(live, now = Date.now()) {
 
 module.exports = {
   readRsc, valueAfter, findPriorClan, recentPriorRaces, validateRoster,
-  mergePreviousAudit, findPriorClanFromClansnitch, earliestBattleInCurrent
+  mergePreviousAudit, findPriorClanFromClansnitch, earliestBattleInCurrent,
+  fetchLiveRosterWithFallback
 };
 if (require.main === module) main().catch(error => { console.error(error.message); process.exitCode = 1; });

@@ -498,6 +498,9 @@ function isLatestCompletedWarWeek(warDate) {
 }
 
 async function syncWintertimeDataFile() {
+  if (typeof location !== 'undefined' && (location.hostname === 'wintertime.site' || location.hostname === 'www.wintertime.site' || location.hostname === 'wintertime.muatenmien.store' || location.hostname.endsWith('.github.io'))) {
+    return;
+  }
   try {
     const f = await fetch('./wintertime-data.json');
     if (f.ok) {
@@ -1119,6 +1122,7 @@ renderSummary = function(clan) {
 render();
 let priorClanAuditPromise, priorClanAuditFetchedAt = 0;
 const priorClanAuditUrl = 'https://raw.githubusercontent.com/songvedem260597/royaleapi/war-audit-data/prior-clan-war-data.json';
+const liveClanSnapshotUrl = 'https://raw.githubusercontent.com/songvedem260597/royaleapi/war-audit-data/live-clan-data.json';
 function priorClanAuditTimestamp(audit, now = Date.now()) {
   const at = Date.parse(audit?.checkedAt);
   return audit?.version === 1 && audit.members && typeof audit.members === 'object' && !Array.isArray(audit.members) &&
@@ -1144,16 +1148,18 @@ fetchClan = async function() {
   const urls = isExternalHost
     ? [
         'https://codexpro.muatenmien.store/api/royale-proxy/clans/%23GYQJL9GV?t=' + ts,
+        liveClanSnapshotUrl + '?t=' + ts,
         './wintertime-data.json?t=' + ts
       ]
     : [
         '/api/royale-proxy/clans/%23GYQJL9GV?t=' + ts,
         'https://codexpro.muatenmien.store/api/royale-proxy/clans/%23GYQJL9GV?t=' + ts,
+        liveClanSnapshotUrl + '?t=' + ts,
         './wintertime-data.json?t=' + ts
       ];
   for (const u of urls) {
     try {
-      const r = await fetch(u, { cache: 'no-store' });
+      const r = await fetch(u, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
       if (r.ok) {
         const d = await r.json();
         if (d && Array.isArray(d.members) && d.members.length) {

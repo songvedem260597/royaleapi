@@ -28,13 +28,18 @@ jobs:
         run: |
           node --test
           prev_arg=""
+          prev_live_arg=""
           if [ -n "$(git ls-remote --heads origin refs/heads/war-audit-data)" ]; then
             git fetch origin refs/heads/war-audit-data:refs/remotes/origin/war-audit-data
             if git show origin/war-audit-data:prior-clan-war-data.json > "$RUNNER_TEMP/prev-prior-clan-war-data.json" 2>/dev/null; then
               prev_arg="--previous $RUNNER_TEMP/prev-prior-clan-war-data.json"
             fi
+            if git show origin/war-audit-data:live-clan-data.json > "$RUNNER_TEMP/prev-live-clan-data.json" 2>/dev/null; then
+              prev_live_arg="--previous-live $RUNNER_TEMP/prev-live-clan-data.json"
+            fi
           fi
           node scripts/audit-prior-clan-war.cjs $prev_arg > "$RUNNER_TEMP/prior-clan-war-data.json"
+          node scripts/build-live-clan-snapshot.cjs $prev_live_arg > "$RUNNER_TEMP/live-clan-data.json"
       - name: Publish only the War audit snapshot
         run: |
           branch=war-audit-data
@@ -45,7 +50,8 @@ jobs:
             git switch --orphan "$branch"
           fi
           cp "$RUNNER_TEMP/prior-clan-war-data.json" prior-clan-war-data.json
-          git add -- prior-clan-war-data.json
+          cp "$RUNNER_TEMP/live-clan-data.json" live-clan-data.json
+          git add -- prior-clan-war-data.json live-clan-data.json
           if ! git diff --cached --quiet; then
             git -c user.name="github-actions[bot]" \
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
