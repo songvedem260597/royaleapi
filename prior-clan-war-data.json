@@ -1,38 +1,11 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-13T15:54:18.359Z",
+  "checkedAt": "2026-12-14T01:54:25.627Z",
   "members": {
-    "#2082YPQ8R": {
-      "memberTag": "#2082YPQ8R",
-      "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-13T15:54:18.359Z",
-      "clanTag": "#G9GJYCVJ",
-      "clanName": "CR VN",
-      "firstObservedInPriorAt": "2026-12-12T03:51:19.000Z",
-      "lastObservedInPriorAt": "2026-12-12T08:05:06.000Z",
-      "firstObservedInCurrentAt": "2026-12-13T02:58:53.000Z",
-      "source": "WarStats mirrored Clash Royale API",
-      "wars": [
-        {
-          "season": "138-5",
-          "endedAt": "2026-12-07T09:39:24.000Z",
-          "decks": null,
-          "recordedInWarLog": false,
-          "decksVerified": false
-        },
-        {
-          "season": "138-4",
-          "endedAt": "2026-11-30T09:37:06.000Z",
-          "decks": null,
-          "recordedInWarLog": false,
-          "decksVerified": false
-        }
-      ]
-    },
     "#VP8YP2G8V": {
       "memberTag": "#VP8YP2G8V",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-13T15:54:18.359Z",
+      "checkedAt": "2026-12-14T01:54:25.627Z",
       "clanTag": "#P8QQCCUJ",
       "clanName": "VietNam Vô Địch",
       "firstObservedInPriorAt": "2026-11-06T08:21:12.000Z",
@@ -56,10 +29,43 @@
         }
       ]
     },
+    "#2082YPQ8R": {
+      "memberTag": "#2082YPQ8R",
+      "currentClanTag": "#GYQJL9GV",
+      "checkedAt": "2026-12-14T01:54:25.627Z",
+      "clanTag": "#G9GJYCVJ",
+      "clanName": "CR VN",
+      "firstObservedInPriorAt": "2026-12-12T03:51:19.000Z",
+      "lastObservedInPriorAt": "2026-12-12T08:05:06.000Z",
+      "firstObservedInCurrentAt": "2026-12-13T02:58:53.000Z",
+      "source": "WarStats mirrored Clash Royale API",
+      "wars": [
+        {
+          "season": "138-5",
+          "endedAt": "2026-12-07T09:39:24.000Z",
+          "decks": null,
+          "recordedInWarLog": false,
+          "decksVerified": false
+        },
+        {
+          "season": "138-4",
+          "endedAt": "2026-11-30T09:37:06.000Z",
+          "decks": null,
+          "recordedInWarLog": false,
+          "decksVerified": false
+        }
+      ]
+    },
+    "#R0YUY9R08": {
+      "memberTag": "#R0YUY9R08",
+      "currentClanTag": "#GYQJL9GV",
+      "checkedAt": "2026-12-14T01:54:25.627Z",
+      "result": "prior-clan-unverified"
+    },
     "#220G998QJ0": {
       "memberTag": "#220G998QJ0",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-13T15:54:18.359Z",
+      "checkedAt": "2026-12-14T01:54:25.627Z",
       "result": "prior-clan-unverified"
     }
   }
