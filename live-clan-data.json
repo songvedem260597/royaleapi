@@ -11,7 +11,7 @@
     "latestCompletedWeek": "2026-12-14"
   },
   "warLogSource": "WarStats mirrored Clash Royale API",
-  "warLogRefreshedAt": "2026-12-15T21:54:11.403Z",
+  "warLogRefreshedAt": "2026-12-15T22:54:16.057Z",
   "warLogStale": false,
   "fieldSources": {
     "members": "WarStats mirrored official Clan API",
@@ -23,11 +23,11 @@
     "requiredTrophies": "WarStats mirrored official Clan API",
     "description": "WarStats mirrored official Clan API"
   },
-  "updatedAt": "2026-12-15T21:54:13.874Z",
+  "updatedAt": "2026-12-15T22:54:18.850Z",
   "tag": "#GYQJL9GV",
   "name": "WinterTime",
   "description": "Vui vẻ, hòa đồng, cộng đồng, h.động tích cực\". Yêu cầu: bắt buộc biết đánh WAR. Code: RoyaleApi. Website: Wintertime/./site",
-  "clanScore": 134185,
+  "clanScore": 134179,
   "clanWarTrophies": 2569,
   "requiredTrophies": 10000,
   "membersCount": 49,
@@ -48,7 +48,7 @@
       "warTrophiesAtRace": 2549,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-15T21:54:11.403Z"
+      "warResultObservedAt": "2026-12-15T22:54:16.057Z"
     },
     {
       "season": "138-5",
@@ -66,7 +66,7 @@
       "warTrophiesAtRace": 2449,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-15T21:54:11.403Z"
+      "warResultObservedAt": "2026-12-15T22:54:16.057Z"
     },
     {
       "season": "138-4",
@@ -84,7 +84,7 @@
       "warTrophiesAtRace": 2429,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-15T21:54:11.403Z"
+      "warResultObservedAt": "2026-12-15T22:54:16.057Z"
     },
     {
       "season": "138-3",
@@ -102,7 +102,7 @@
       "warTrophiesAtRace": 2409,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-15T21:54:11.403Z"
+      "warResultObservedAt": "2026-12-15T22:54:16.057Z"
     },
     {
       "season": "138-2",
@@ -120,7 +120,7 @@
       "warTrophiesAtRace": 2389,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-15T21:54:11.403Z"
+      "warResultObservedAt": "2026-12-15T22:54:16.057Z"
     },
     {
       "season": "138-1",
@@ -138,7 +138,7 @@
       "warTrophiesAtRace": 2369,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-15T21:54:11.403Z"
+      "warResultObservedAt": "2026-12-15T22:54:16.057Z"
     },
     {
       "season": "137-4",
@@ -161,7 +161,7 @@
       "warTrophiesAtRace": 2269,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-15T21:54:11.403Z"
+      "warResultObservedAt": "2026-12-15T22:54:16.057Z"
     },
     {
       "season": "137-3",
@@ -184,7 +184,7 @@
       "warTrophiesAtRace": 2249,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-15T21:54:11.403Z"
+      "warResultObservedAt": "2026-12-15T22:54:16.057Z"
     },
     {
       "season": "137-2",
@@ -207,7 +207,7 @@
       "warTrophiesAtRace": 2229,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-15T21:54:11.403Z"
+      "warResultObservedAt": "2026-12-15T22:54:16.057Z"
     },
     {
       "season": "137-1",
@@ -230,7 +230,7 @@
       "warTrophiesAtRace": 2209,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-15T21:54:11.403Z"
+      "warResultObservedAt": "2026-12-15T22:54:16.057Z"
     }
   ],
   "topMetaDecks": [
@@ -556,7 +556,7 @@
       "date": "2026-12-15",
       "season": "139-1",
       "membersCount": 49,
-      "clanScore": 134185,
+      "clanScore": 134179,
       "clanWarTrophies": 2569,
       "avgWarFame": 1456
     }
@@ -9093,7 +9093,7 @@
       "role": "elder",
       "roleLabel": "Trưởng lão",
       "trackerStatus": "Đáng tin",
-      "trophies": 10660,
+      "trophies": 10601,
       "daysOffline": 0,
       "donations": 94,
       "donationsReceived": 90,
@@ -20387,7 +20387,7 @@
       "role": "elder",
       "roleLabel": "Trưởng lão",
       "trackerStatus": "Đáng tin",
-      "trophies": 10660,
+      "trophies": 10601,
       "daysOffline": 0,
       "donations": 94,
       "donationsReceived": 90,
