@@ -11,7 +11,7 @@
     "latestCompletedWeek": "2026-12-14"
   },
   "warLogSource": "WarStats mirrored Clash Royale API",
-  "warLogRefreshedAt": "2026-12-18T20:54:11.618Z",
+  "warLogRefreshedAt": "2026-12-18T21:54:14.401Z",
   "warLogStale": false,
   "fieldSources": {
     "members": "WarStats mirrored official Clan API",
@@ -23,7 +23,7 @@
     "requiredTrophies": "WarStats mirrored official Clan API",
     "description": "WarStats mirrored official Clan API"
   },
-  "updatedAt": "2026-12-18T20:54:17.742Z",
+  "updatedAt": "2026-12-18T21:54:20.995Z",
   "tag": "#GYQJL9GV",
   "name": "WinterTime",
   "description": "Vui vẻ, hòa đồng, cộng đồng, h.động tích cực\". Yêu cầu: bắt buộc biết đánh WAR. Code: RoyaleApi. Website: Wintertime/./site",
@@ -48,7 +48,7 @@
       "warTrophiesAtRace": 2549,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-18T20:54:11.618Z"
+      "warResultObservedAt": "2026-12-18T21:54:14.401Z"
     },
     {
       "season": "138-5",
@@ -66,7 +66,7 @@
       "warTrophiesAtRace": 2449,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-18T20:54:11.618Z"
+      "warResultObservedAt": "2026-12-18T21:54:14.401Z"
     },
     {
       "season": "138-4",
@@ -84,7 +84,7 @@
       "warTrophiesAtRace": 2429,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-18T20:54:11.618Z"
+      "warResultObservedAt": "2026-12-18T21:54:14.401Z"
     },
     {
       "season": "138-3",
@@ -102,7 +102,7 @@
       "warTrophiesAtRace": 2409,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-18T20:54:11.618Z"
+      "warResultObservedAt": "2026-12-18T21:54:14.401Z"
     },
     {
       "season": "138-2",
@@ -120,7 +120,7 @@
       "warTrophiesAtRace": 2389,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-18T20:54:11.618Z"
+      "warResultObservedAt": "2026-12-18T21:54:14.401Z"
     },
     {
       "season": "138-1",
@@ -138,7 +138,7 @@
       "warTrophiesAtRace": 2369,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-18T20:54:11.618Z"
+      "warResultObservedAt": "2026-12-18T21:54:14.401Z"
     },
     {
       "season": "137-4",
@@ -161,7 +161,7 @@
       "warTrophiesAtRace": 2269,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-18T20:54:11.618Z"
+      "warResultObservedAt": "2026-12-18T21:54:14.401Z"
     },
     {
       "season": "137-3",
@@ -184,7 +184,7 @@
       "warTrophiesAtRace": 2249,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-18T20:54:11.618Z"
+      "warResultObservedAt": "2026-12-18T21:54:14.401Z"
     },
     {
       "season": "137-2",
@@ -207,7 +207,7 @@
       "warTrophiesAtRace": 2229,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-18T20:54:11.618Z"
+      "warResultObservedAt": "2026-12-18T21:54:14.401Z"
     },
     {
       "season": "137-1",
@@ -230,7 +230,7 @@
       "warTrophiesAtRace": 2209,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-18T20:54:11.618Z"
+      "warResultObservedAt": "2026-12-18T21:54:14.401Z"
     }
   ],
   "topMetaDecks": [
@@ -4047,7 +4047,7 @@
       "roleLabel": "Trưởng lão",
       "trackerStatus": "Đáng tin",
       "trophies": 14000,
-      "daysOffline": 0,
+      "daysOffline": 1,
       "donations": 152,
       "donationsReceived": 200,
       "warParticipation": 98,
@@ -6125,7 +6125,7 @@
       "trackerStatus": "Đáng tin",
       "trophies": 13020,
       "daysOffline": 0,
-      "donations": 157,
+      "donations": 167,
       "donationsReceived": 400,
       "warParticipation": 96,
       "warFame": 2570,
@@ -9118,7 +9118,7 @@
       "trophies": 10592,
       "daysOffline": 0,
       "donations": 255,
-      "donationsReceived": 420,
+      "donationsReceived": 430,
       "warParticipation": 100,
       "warFame": 2268,
       "decksThisWeek": 6,
@@ -11419,7 +11419,7 @@
       "roleLabel": "Trưởng lão",
       "trackerStatus": "Đáng tin",
       "trophies": 7419,
-      "daysOffline": 4,
+      "daysOffline": 5,
       "donations": 0,
       "donationsReceived": 0,
       "warParticipation": 88,
@@ -15106,7 +15106,7 @@
       "roleLabel": "Trưởng lão",
       "trackerStatus": "Đáng tin",
       "trophies": 14000,
-      "daysOffline": 0,
+      "daysOffline": 1,
       "donations": 152,
       "donationsReceived": 200,
       "warParticipation": 98,
@@ -17184,7 +17184,7 @@
       "trackerStatus": "Đáng tin",
       "trophies": 13020,
       "daysOffline": 0,
-      "donations": 157,
+      "donations": 167,
       "donationsReceived": 400,
       "warParticipation": 96,
       "warFame": 2570,
@@ -20177,7 +20177,7 @@
       "trophies": 10592,
       "daysOffline": 0,
       "donations": 255,
-      "donationsReceived": 420,
+      "donationsReceived": 430,
       "warParticipation": 100,
       "warFame": 2268,
       "decksThisWeek": 6,
@@ -22478,7 +22478,7 @@
       "roleLabel": "Trưởng lão",
       "trackerStatus": "Đáng tin",
       "trophies": 7419,
-      "daysOffline": 4,
+      "daysOffline": 5,
       "donations": 0,
       "donationsReceived": 0,
       "warParticipation": 88,
