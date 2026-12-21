@@ -1,33 +1,5 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-21T05:35:45.277Z",
-  "members": {
-    "#GCVQV0PR": {
-      "memberTag": "#GCVQV0PR",
-      "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-21T05:35:45.277Z",
-      "clanTag": "#Q0PJ2PC8",
-      "clanName": "MLY•君临✴️天下",
-      "firstObservedInPriorAt": "2026-12-11T01:31:51.000Z",
-      "lastObservedInPriorAt": "2026-12-13T02:28:47.000Z",
-      "firstObservedInCurrentAt": "2026-12-18T01:23:44.000Z",
-      "source": "WarStats mirrored Clash Royale API",
-      "wars": [
-        {
-          "season": "139-1",
-          "endedAt": "2026-12-14T09:36:05.000Z",
-          "decks": 12,
-          "recordedInWarLog": true,
-          "decksVerified": true
-        },
-        {
-          "season": "138-5",
-          "endedAt": "2026-12-07T09:49:14.000Z",
-          "decks": 0,
-          "recordedInWarLog": true,
-          "decksVerified": true
-        }
-      ]
-    }
-  }
+  "checkedAt": "2026-12-21T14:46:33.168Z",
+  "members": {}
 }
