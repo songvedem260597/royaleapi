@@ -11,7 +11,7 @@
     "latestCompletedWeek": "2026-12-21"
   },
   "warLogSource": "WarStats mirrored Clash Royale API",
-  "warLogRefreshedAt": "2026-12-22T21:54:11.105Z",
+  "warLogRefreshedAt": "2026-12-22T22:54:12.346Z",
   "warLogStale": false,
   "fieldSources": {
     "members": "WarStats mirrored official Clan API",
@@ -23,11 +23,11 @@
     "requiredTrophies": "WarStats mirrored official Clan API",
     "description": "WarStats mirrored official Clan API"
   },
-  "updatedAt": "2026-12-22T21:54:16.442Z",
+  "updatedAt": "2026-12-22T22:54:17.942Z",
   "tag": "#GYQJL9GV",
   "name": "WinterTime",
   "description": "Vui vẻ, hòa đồng, cộng đồng, h.động tích cực\". Yêu cầu: bắt buộc biết đánh WAR. Code: RoyaleApi. Website: Wintertime/./site",
-  "clanScore": 133054,
+  "clanScore": 133068,
   "clanWarTrophies": 2589,
   "requiredTrophies": 10000,
   "membersCount": 47,
@@ -48,7 +48,7 @@
       "warTrophiesAtRace": 2569,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-22T21:54:11.105Z"
+      "warResultObservedAt": "2026-12-22T22:54:12.346Z"
     },
     {
       "season": "139-1",
@@ -66,7 +66,7 @@
       "warTrophiesAtRace": 2549,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-22T21:54:11.105Z"
+      "warResultObservedAt": "2026-12-22T22:54:12.346Z"
     },
     {
       "season": "138-5",
@@ -84,7 +84,7 @@
       "warTrophiesAtRace": 2449,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-22T21:54:11.105Z"
+      "warResultObservedAt": "2026-12-22T22:54:12.346Z"
     },
     {
       "season": "138-4",
@@ -102,7 +102,7 @@
       "warTrophiesAtRace": 2429,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-22T21:54:11.105Z"
+      "warResultObservedAt": "2026-12-22T22:54:12.346Z"
     },
     {
       "season": "138-3",
@@ -120,7 +120,7 @@
       "warTrophiesAtRace": 2409,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-22T21:54:11.105Z"
+      "warResultObservedAt": "2026-12-22T22:54:12.346Z"
     },
     {
       "season": "138-2",
@@ -138,7 +138,7 @@
       "warTrophiesAtRace": 2389,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-22T21:54:11.105Z"
+      "warResultObservedAt": "2026-12-22T22:54:12.346Z"
     },
     {
       "season": "138-1",
@@ -156,7 +156,7 @@
       "warTrophiesAtRace": 2369,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-22T21:54:11.105Z"
+      "warResultObservedAt": "2026-12-22T22:54:12.346Z"
     },
     {
       "season": "137-4",
@@ -179,7 +179,7 @@
       "warTrophiesAtRace": 2269,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-22T21:54:11.105Z"
+      "warResultObservedAt": "2026-12-22T22:54:12.346Z"
     },
     {
       "season": "137-3",
@@ -202,7 +202,7 @@
       "warTrophiesAtRace": 2249,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-22T21:54:11.105Z"
+      "warResultObservedAt": "2026-12-22T22:54:12.346Z"
     },
     {
       "season": "137-2",
@@ -225,7 +225,7 @@
       "warTrophiesAtRace": 2229,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-22T21:54:11.105Z"
+      "warResultObservedAt": "2026-12-22T22:54:12.346Z"
     }
   ],
   "topMetaDecks": [
@@ -607,7 +607,7 @@
       "date": "2026-12-22",
       "season": "139-2",
       "membersCount": 47,
-      "clanScore": 133054,
+      "clanScore": 133068,
       "clanWarTrophies": 2589,
       "avgWarFame": 1449
     }
@@ -4772,7 +4772,7 @@
       "trophies": 13466,
       "daysOffline": 0,
       "donations": 56,
-      "donationsReceived": 120,
+      "donationsReceived": 130,
       "warParticipation": 96,
       "warFame": 2480,
       "decksThisWeek": 0,
@@ -7074,20 +7074,20 @@
       ]
     },
     {
-      "name": "SHADOW",
-      "tag": "#GCVQV0PR",
+      "name": "Ramo ozel",
+      "tag": "#V9VJCPP2P",
       "role": "member",
       "roleLabel": "Thành viên",
-      "trackerStatus": "Cần theo dõi",
-      "trophies": 12192,
-      "daysOffline": 1,
-      "donations": 18,
+      "trackerStatus": "Mới vào",
+      "trophies": 12304,
+      "daysOffline": 0,
+      "donations": 138,
       "donationsReceived": 40,
-      "warParticipation": 38,
-      "warFame": 900,
+      "warParticipation": null,
+      "warFame": null,
       "decksThisWeek": 0,
       "warDecksHistory": [
-        6,
+        null,
         null,
         null,
         null,
@@ -7099,7 +7099,7 @@
         null
       ],
       "warDecksVerifiedHistory": [
-        6,
+        null,
         null,
         null,
         null,
@@ -7111,7 +7111,7 @@
         null
       ],
       "warFameVerifiedHistory": [
-        900,
+        null,
         null,
         null,
         null,
@@ -7122,27 +7122,25 @@
         null,
         null
       ],
-      "verifiedWarWeeks": 1,
+      "verifiedWarWeeks": 0,
       "warLogCoverage": 10,
-      "recentWars": [
-        "6/16"
-      ],
+      "recentWars": [],
       "cw2History": [
         {
           "season": "139-2",
           "date": "2026-12-21",
           "rank": 1,
           "clan": "WinterTime",
-          "decks": 6,
-          "fame": 900,
-          "repair": 0,
-          "boatAttacks": 0,
-          "total": 900,
-          "fameVerified": true,
-          "decksVerified": true,
-          "recordedInWarLog": true,
+          "decks": null,
+          "fame": null,
+          "repair": null,
+          "boatAttacks": null,
+          "total": null,
+          "fameVerified": false,
+          "decksVerified": false,
+          "recordedInWarLog": false,
           "warLogAvailable": true,
-          "source": "WarStats mirrored official API participant",
+          "source": "unavailable",
           "movingAvg": null
         },
         {
@@ -7301,20 +7299,20 @@
       ]
     },
     {
-      "name": "Ramo ozel",
-      "tag": "#V9VJCPP2P",
+      "name": "SHADOW",
+      "tag": "#GCVQV0PR",
       "role": "member",
       "roleLabel": "Thành viên",
-      "trackerStatus": "Mới vào",
-      "trophies": 12186,
-      "daysOffline": 0,
-      "donations": 128,
+      "trackerStatus": "Cần theo dõi",
+      "trophies": 12192,
+      "daysOffline": 1,
+      "donations": 18,
       "donationsReceived": 40,
-      "warParticipation": null,
-      "warFame": null,
+      "warParticipation": 38,
+      "warFame": 900,
       "decksThisWeek": 0,
       "warDecksHistory": [
-        null,
+        6,
         null,
         null,
         null,
@@ -7326,7 +7324,7 @@
         null
       ],
       "warDecksVerifiedHistory": [
-        null,
+        6,
         null,
         null,
         null,
@@ -7338,7 +7336,7 @@
         null
       ],
       "warFameVerifiedHistory": [
-        null,
+        900,
         null,
         null,
         null,
@@ -7349,25 +7347,27 @@
         null,
         null
       ],
-      "verifiedWarWeeks": 0,
+      "verifiedWarWeeks": 1,
       "warLogCoverage": 10,
-      "recentWars": [],
+      "recentWars": [
+        "6/16"
+      ],
       "cw2History": [
         {
           "season": "139-2",
           "date": "2026-12-21",
           "rank": 1,
           "clan": "WinterTime",
-          "decks": null,
-          "fame": null,
-          "repair": null,
-          "boatAttacks": null,
-          "total": null,
-          "fameVerified": false,
-          "decksVerified": false,
-          "recordedInWarLog": false,
+          "decks": 6,
+          "fame": 900,
+          "repair": 0,
+          "boatAttacks": 0,
+          "total": 900,
+          "fameVerified": true,
+          "decksVerified": true,
+          "recordedInWarLog": true,
           "warLogAvailable": true,
-          "source": "unavailable",
+          "source": "WarStats mirrored official API participant",
           "movingAvg": null
         },
         {
@@ -15606,7 +15606,7 @@
       "trophies": 13466,
       "daysOffline": 0,
       "donations": 56,
-      "donationsReceived": 120,
+      "donationsReceived": 130,
       "warParticipation": 96,
       "warFame": 2480,
       "decksThisWeek": 0,
@@ -17908,20 +17908,20 @@
       ]
     },
     {
-      "name": "SHADOW",
-      "tag": "#GCVQV0PR",
+      "name": "Ramo ozel",
+      "tag": "#V9VJCPP2P",
       "role": "member",
       "roleLabel": "Thành viên",
-      "trackerStatus": "Cần theo dõi",
-      "trophies": 12192,
-      "daysOffline": 1,
-      "donations": 18,
+      "trackerStatus": "Mới vào",
+      "trophies": 12304,
+      "daysOffline": 0,
+      "donations": 138,
       "donationsReceived": 40,
-      "warParticipation": 38,
-      "warFame": 900,
+      "warParticipation": null,
+      "warFame": null,
       "decksThisWeek": 0,
       "warDecksHistory": [
-        6,
+        null,
         null,
         null,
         null,
@@ -17933,7 +17933,7 @@
         null
       ],
       "warDecksVerifiedHistory": [
-        6,
+        null,
         null,
         null,
         null,
@@ -17945,7 +17945,7 @@
         null
       ],
       "warFameVerifiedHistory": [
-        900,
+        null,
         null,
         null,
         null,
@@ -17956,27 +17956,25 @@
         null,
         null
       ],
-      "verifiedWarWeeks": 1,
+      "verifiedWarWeeks": 0,
       "warLogCoverage": 10,
-      "recentWars": [
-        "6/16"
-      ],
+      "recentWars": [],
       "cw2History": [
         {
           "season": "139-2",
           "date": "2026-12-21",
           "rank": 1,
           "clan": "WinterTime",
-          "decks": 6,
-          "fame": 900,
-          "repair": 0,
-          "boatAttacks": 0,
-          "total": 900,
-          "fameVerified": true,
-          "decksVerified": true,
-          "recordedInWarLog": true,
+          "decks": null,
+          "fame": null,
+          "repair": null,
+          "boatAttacks": null,
+          "total": null,
+          "fameVerified": false,
+          "decksVerified": false,
+          "recordedInWarLog": false,
           "warLogAvailable": true,
-          "source": "WarStats mirrored official API participant",
+          "source": "unavailable",
           "movingAvg": null
         },
         {
@@ -18135,20 +18133,20 @@
       ]
     },
     {
-      "name": "Ramo ozel",
-      "tag": "#V9VJCPP2P",
+      "name": "SHADOW",
+      "tag": "#GCVQV0PR",
       "role": "member",
       "roleLabel": "Thành viên",
-      "trackerStatus": "Mới vào",
-      "trophies": 12186,
-      "daysOffline": 0,
-      "donations": 128,
+      "trackerStatus": "Cần theo dõi",
+      "trophies": 12192,
+      "daysOffline": 1,
+      "donations": 18,
       "donationsReceived": 40,
-      "warParticipation": null,
-      "warFame": null,
+      "warParticipation": 38,
+      "warFame": 900,
       "decksThisWeek": 0,
       "warDecksHistory": [
-        null,
+        6,
         null,
         null,
         null,
@@ -18160,7 +18158,7 @@
         null
       ],
       "warDecksVerifiedHistory": [
-        null,
+        6,
         null,
         null,
         null,
@@ -18172,7 +18170,7 @@
         null
       ],
       "warFameVerifiedHistory": [
-        null,
+        900,
         null,
         null,
         null,
@@ -18183,25 +18181,27 @@
         null,
         null
       ],
-      "verifiedWarWeeks": 0,
+      "verifiedWarWeeks": 1,
       "warLogCoverage": 10,
-      "recentWars": [],
+      "recentWars": [
+        "6/16"
+      ],
       "cw2History": [
         {
           "season": "139-2",
           "date": "2026-12-21",
           "rank": 1,
           "clan": "WinterTime",
-          "decks": null,
-          "fame": null,
-          "repair": null,
-          "boatAttacks": null,
-          "total": null,
-          "fameVerified": false,
-          "decksVerified": false,
-          "recordedInWarLog": false,
+          "decks": 6,
+          "fame": 900,
+          "repair": 0,
+          "boatAttacks": 0,
+          "total": 900,
+          "fameVerified": true,
+          "decksVerified": true,
+          "recordedInWarLog": true,
           "warLogAvailable": true,
-          "source": "unavailable",
+          "source": "WarStats mirrored official API participant",
           "movingAvg": null
         },
         {
