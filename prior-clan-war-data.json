@@ -1,17 +1,44 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-25T04:54:11.400Z",
+  "checkedAt": "2026-12-25T08:54:11.350Z",
   "members": {
+    "#JRPY9R2VG": {
+      "memberTag": "#JRPY9R2VG",
+      "currentClanTag": "#GYQJL9GV",
+      "checkedAt": "2026-12-25T08:54:11.350Z",
+      "clanTag": "#PCGJQVCJ",
+      "clanName": "Ae một nhà",
+      "firstObservedInPriorAt": "2026-12-25T05:05:29.000Z",
+      "lastObservedInPriorAt": "2026-12-25T05:25:25.000Z",
+      "firstObservedInCurrentAt": "2026-12-25T08:33:26.000Z",
+      "source": "WarStats mirrored Clash Royale API",
+      "wars": [
+        {
+          "season": "139-2",
+          "endedAt": "2026-12-21T09:36:05.000Z",
+          "decks": null,
+          "recordedInWarLog": false,
+          "decksVerified": false
+        },
+        {
+          "season": "139-1",
+          "endedAt": "2026-12-14T09:36:05.000Z",
+          "decks": null,
+          "recordedInWarLog": false,
+          "decksVerified": false
+        }
+      ]
+    },
     "#9PGL9YCVC": {
       "memberTag": "#9PGL9YCVC",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-25T04:54:11.400Z",
+      "checkedAt": "2026-12-25T08:54:11.350Z",
       "result": "prior-clan-unverified"
     },
     "#V9VJCPP2P": {
       "memberTag": "#V9VJCPP2P",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-25T04:54:11.400Z",
+      "checkedAt": "2026-12-25T08:54:11.350Z",
       "clanTag": "#QCU92Q2Y",
       "clanName": "قم",
       "firstObservedInPriorAt": "2026-12-12T12:07:06.000Z",
