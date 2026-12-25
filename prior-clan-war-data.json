@@ -1,11 +1,17 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-25T02:33:14.103Z",
+  "checkedAt": "2026-12-25T04:54:11.400Z",
   "members": {
+    "#9PGL9YCVC": {
+      "memberTag": "#9PGL9YCVC",
+      "currentClanTag": "#GYQJL9GV",
+      "checkedAt": "2026-12-25T04:54:11.400Z",
+      "result": "prior-clan-unverified"
+    },
     "#V9VJCPP2P": {
       "memberTag": "#V9VJCPP2P",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-25T02:33:14.103Z",
+      "checkedAt": "2026-12-25T04:54:11.400Z",
       "clanTag": "#QCU92Q2Y",
       "clanName": "قم",
       "firstObservedInPriorAt": "2026-12-12T12:07:06.000Z",
