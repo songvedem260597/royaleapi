@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-27T07:10:55.150Z",
+  "checkedAt": "2026-12-27T12:54:16.011Z",
   "members": {
     "#JRPY9R2VG": {
       "memberTag": "#JRPY9R2VG",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-27T07:10:55.150Z",
+      "checkedAt": "2026-12-27T12:54:16.011Z",
       "clanTag": "#PCGJQVCJ",
       "clanName": "Ae một nhà",
       "firstObservedInPriorAt": "2026-12-25T05:05:29.000Z",
@@ -32,13 +32,13 @@
     "#9PGL9YCVC": {
       "memberTag": "#9PGL9YCVC",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-27T07:10:55.150Z",
+      "checkedAt": "2026-12-27T12:54:16.011Z",
       "result": "prior-clan-unverified"
     },
     "#V9VJCPP2P": {
       "memberTag": "#V9VJCPP2P",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-27T07:10:55.150Z",
+      "checkedAt": "2026-12-27T12:54:16.011Z",
       "clanTag": "#QCU92Q2Y",
       "clanName": "قم",
       "firstObservedInPriorAt": "2026-12-12T12:07:06.000Z",
@@ -61,6 +61,12 @@
           "decksVerified": true
         }
       ]
+    },
+    "#99YGV09Y9": {
+      "memberTag": "#99YGV09Y9",
+      "currentClanTag": "#GYQJL9GV",
+      "checkedAt": "2026-12-27T12:54:16.011Z",
+      "result": "prior-clan-unverified"
     }
   }
 }
