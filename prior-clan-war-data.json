@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-27T14:32:04.575Z",
+  "checkedAt": "2026-12-27T19:44:01.660Z",
   "members": {
     "#JRPY9R2VG": {
       "memberTag": "#JRPY9R2VG",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-27T14:32:04.575Z",
+      "checkedAt": "2026-12-27T19:44:01.660Z",
       "clanTag": "#PCGJQVCJ",
       "clanName": "Ae một nhà",
       "firstObservedInPriorAt": "2026-12-25T05:05:29.000Z",
@@ -32,18 +32,18 @@
     "#9PGL9YCVC": {
       "memberTag": "#9PGL9YCVC",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-27T14:32:04.575Z",
+      "checkedAt": "2026-12-27T19:44:01.660Z",
       "result": "prior-clan-unverified"
     },
     "#V9VJCPP2P": {
       "memberTag": "#V9VJCPP2P",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-27T14:32:04.575Z",
+      "checkedAt": "2026-12-27T19:44:01.660Z",
       "clanTag": "#QCU92Q2Y",
       "clanName": "قم",
       "firstObservedInPriorAt": "2026-12-12T12:07:06.000Z",
       "lastObservedInPriorAt": "2026-12-12T12:53:48.000Z",
-      "firstObservedInCurrentAt": "2026-12-23T19:13:18.000Z",
+      "firstObservedInCurrentAt": "2026-12-23T20:52:25.000Z",
       "source": "WarStats mirrored Clash Royale API",
       "wars": [
         {
@@ -65,7 +65,7 @@
     "#99YGV09Y9": {
       "memberTag": "#99YGV09Y9",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-27T14:32:04.575Z",
+      "checkedAt": "2026-12-27T19:44:01.660Z",
       "result": "prior-clan-unverified"
     }
   }
