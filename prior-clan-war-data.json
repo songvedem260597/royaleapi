@@ -1,44 +1,17 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-28T15:54:14.007Z",
+  "checkedAt": "2026-12-28T17:45:23.100Z",
   "members": {
     "#GQJPVJQQ": {
       "memberTag": "#GQJPVJQQ",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-28T15:54:14.007Z",
+      "checkedAt": "2026-12-28T17:45:23.100Z",
       "result": "prior-clan-unverified"
-    },
-    "#VUVPCGJL8": {
-      "memberTag": "#VUVPCGJL8",
-      "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-28T15:54:14.007Z",
-      "clanTag": "#9LLJPRY",
-      "clanName": "hà nội",
-      "firstObservedInPriorAt": "2026-12-28T10:12:02.000Z",
-      "lastObservedInPriorAt": "2026-12-28T15:31:41.000Z",
-      "firstObservedInCurrentAt": "2026-12-28T15:47:47.000Z",
-      "source": "WarStats mirrored Clash Royale API",
-      "wars": [
-        {
-          "season": "139-3",
-          "endedAt": "2026-12-28T09:36:06.000Z",
-          "decks": 2,
-          "recordedInWarLog": true,
-          "decksVerified": true
-        },
-        {
-          "season": "139-2",
-          "endedAt": "2026-12-21T09:36:06.000Z",
-          "decks": 4,
-          "recordedInWarLog": true,
-          "decksVerified": true
-        }
-      ]
     },
     "#U2L08028L": {
       "memberTag": "#U2L08028L",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-28T15:54:14.007Z",
+      "checkedAt": "2026-12-28T17:45:23.100Z",
       "clanTag": "#8QQPJRR",
       "clanName": "Viet #1 Clan",
       "firstObservedInPriorAt": "2026-12-24T16:48:00.000Z",
@@ -57,6 +30,33 @@
           "season": "139-2",
           "endedAt": "2026-12-21T09:57:06.000Z",
           "decks": 2,
+          "recordedInWarLog": true,
+          "decksVerified": true
+        }
+      ]
+    },
+    "#VUVPCGJL8": {
+      "memberTag": "#VUVPCGJL8",
+      "currentClanTag": "#GYQJL9GV",
+      "checkedAt": "2026-12-28T17:45:23.100Z",
+      "clanTag": "#9LLJPRY",
+      "clanName": "hà nội",
+      "firstObservedInPriorAt": "2026-12-28T10:35:24.000Z",
+      "lastObservedInPriorAt": "2026-12-28T15:31:41.000Z",
+      "firstObservedInCurrentAt": "2026-12-28T15:47:47.000Z",
+      "source": "WarStats mirrored Clash Royale API",
+      "wars": [
+        {
+          "season": "139-3",
+          "endedAt": "2026-12-28T09:36:06.000Z",
+          "decks": 2,
+          "recordedInWarLog": true,
+          "decksVerified": true
+        },
+        {
+          "season": "139-2",
+          "endedAt": "2026-12-21T09:36:06.000Z",
+          "decks": 4,
           "recordedInWarLog": true,
           "decksVerified": true
         }
