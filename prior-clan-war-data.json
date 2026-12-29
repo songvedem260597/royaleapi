@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-29T01:51:53.952Z",
+  "checkedAt": "2026-12-29T05:54:11.257Z",
   "members": {
     "#GQJPVJQQ": {
       "memberTag": "#GQJPVJQQ",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-29T01:51:53.952Z",
+      "checkedAt": "2026-12-29T05:54:11.257Z",
       "clanTag": "#PRJQ8VPV",
       "clanName": "VietNamNo1",
       "firstObservedInPriorAt": "2026-12-26T06:04:41.000Z",
@@ -29,10 +29,37 @@
         }
       ]
     },
+    "#VUVPCGJL8": {
+      "memberTag": "#VUVPCGJL8",
+      "currentClanTag": "#GYQJL9GV",
+      "checkedAt": "2026-12-29T05:54:11.257Z",
+      "clanTag": "#9LLJPRY",
+      "clanName": "hà nội",
+      "firstObservedInPriorAt": "2026-12-28T10:39:27.000Z",
+      "lastObservedInPriorAt": "2026-12-28T15:31:41.000Z",
+      "firstObservedInCurrentAt": "2026-12-28T15:47:47.000Z",
+      "source": "WarStats mirrored Clash Royale API",
+      "wars": [
+        {
+          "season": "139-3",
+          "endedAt": "2026-12-28T09:36:06.000Z",
+          "decks": 2,
+          "recordedInWarLog": true,
+          "decksVerified": true
+        },
+        {
+          "season": "139-2",
+          "endedAt": "2026-12-21T09:36:06.000Z",
+          "decks": 4,
+          "recordedInWarLog": true,
+          "decksVerified": true
+        }
+      ]
+    },
     "#U2L08028L": {
       "memberTag": "#U2L08028L",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-29T01:51:53.952Z",
+      "checkedAt": "2026-12-29T05:54:11.257Z",
       "clanTag": "#8QQPJRR",
       "clanName": "Viet #1 Clan",
       "firstObservedInPriorAt": "2026-12-24T16:48:00.000Z",
@@ -51,33 +78,6 @@
           "season": "139-2",
           "endedAt": "2026-12-21T09:57:06.000Z",
           "decks": 2,
-          "recordedInWarLog": true,
-          "decksVerified": true
-        }
-      ]
-    },
-    "#VUVPCGJL8": {
-      "memberTag": "#VUVPCGJL8",
-      "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-29T01:51:53.952Z",
-      "clanTag": "#9LLJPRY",
-      "clanName": "hà nội",
-      "firstObservedInPriorAt": "2026-12-28T10:35:24.000Z",
-      "lastObservedInPriorAt": "2026-12-28T15:31:41.000Z",
-      "firstObservedInCurrentAt": "2026-12-28T15:47:47.000Z",
-      "source": "WarStats mirrored Clash Royale API",
-      "wars": [
-        {
-          "season": "139-3",
-          "endedAt": "2026-12-28T09:36:06.000Z",
-          "decks": 2,
-          "recordedInWarLog": true,
-          "decksVerified": true
-        },
-        {
-          "season": "139-2",
-          "endedAt": "2026-12-21T09:36:06.000Z",
-          "decks": 4,
           "recordedInWarLog": true,
           "decksVerified": true
         }
