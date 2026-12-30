@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-30T06:18:19.669Z",
+  "checkedAt": "2026-12-30T07:54:11.146Z",
   "members": {
     "#GQJPVJQQ": {
       "memberTag": "#GQJPVJQQ",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-30T06:18:19.669Z",
+      "checkedAt": "2026-12-30T07:54:11.146Z",
       "clanTag": "#PRJQ8VPV",
       "clanName": "VietNamNo1",
       "firstObservedInPriorAt": "2026-12-26T15:47:24.000Z",
@@ -29,10 +29,37 @@
         }
       ]
     },
+    "#U2L08028L": {
+      "memberTag": "#U2L08028L",
+      "currentClanTag": "#GYQJL9GV",
+      "checkedAt": "2026-12-30T07:54:11.146Z",
+      "clanTag": "#8QQPJRR",
+      "clanName": "Viet #1 Clan",
+      "firstObservedInPriorAt": "2026-12-24T16:55:40.000Z",
+      "lastObservedInPriorAt": "2026-12-28T02:08:47.000Z",
+      "firstObservedInCurrentAt": "2026-12-28T10:10:03.000Z",
+      "source": "WarStats mirrored Clash Royale API",
+      "wars": [
+        {
+          "season": "139-3",
+          "endedAt": "2026-12-28T09:57:07.000Z",
+          "decks": 1,
+          "recordedInWarLog": true,
+          "decksVerified": true
+        },
+        {
+          "season": "139-2",
+          "endedAt": "2026-12-21T09:57:06.000Z",
+          "decks": 2,
+          "recordedInWarLog": true,
+          "decksVerified": true
+        }
+      ]
+    },
     "#VUVPCGJL8": {
       "memberTag": "#VUVPCGJL8",
       "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-30T06:18:19.669Z",
+      "checkedAt": "2026-12-30T07:54:11.146Z",
       "clanTag": "#9LLJPRY",
       "clanName": "hà nội",
       "firstObservedInPriorAt": "2026-12-28T14:56:53.000Z",
@@ -51,33 +78,6 @@
           "season": "139-2",
           "endedAt": "2026-12-21T09:36:06.000Z",
           "decks": 4,
-          "recordedInWarLog": true,
-          "decksVerified": true
-        }
-      ]
-    },
-    "#U2L08028L": {
-      "memberTag": "#U2L08028L",
-      "currentClanTag": "#GYQJL9GV",
-      "checkedAt": "2026-12-30T06:18:19.669Z",
-      "clanTag": "#8QQPJRR",
-      "clanName": "Viet #1 Clan",
-      "firstObservedInPriorAt": "2026-12-24T16:48:00.000Z",
-      "lastObservedInPriorAt": "2026-12-28T02:08:47.000Z",
-      "firstObservedInCurrentAt": "2026-12-28T10:10:03.000Z",
-      "source": "WarStats mirrored Clash Royale API",
-      "wars": [
-        {
-          "season": "139-3",
-          "endedAt": "2026-12-28T09:57:07.000Z",
-          "decks": 1,
-          "recordedInWarLog": true,
-          "decksVerified": true
-        },
-        {
-          "season": "139-2",
-          "endedAt": "2026-12-21T09:57:06.000Z",
-          "decks": 2,
           "recordedInWarLog": true,
           "decksVerified": true
         }
