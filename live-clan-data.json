@@ -11,7 +11,7 @@
     "latestCompletedWeek": "2026-12-28"
   },
   "warLogSource": "WarStats mirrored Clash Royale API",
-  "warLogRefreshedAt": "2026-12-31T10:50:06.271Z",
+  "warLogRefreshedAt": "2026-12-31T10:54:20.916Z",
   "warLogStale": false,
   "fieldSources": {
     "members": "WarStats mirrored official Clan API",
@@ -23,7 +23,7 @@
     "requiredTrophies": "WarStats mirrored official Clan API",
     "description": "WarStats mirrored official Clan API"
   },
-  "updatedAt": "2026-12-31T10:50:18.659Z",
+  "updatedAt": "2026-12-31T10:54:21.605Z",
   "tag": "#GYQJL9GV",
   "name": "WinterTime",
   "description": "Vui vẻ, hòa đồng, cộng đồng, h.động tích cực\". Yêu cầu: bắt buộc biết đánh WAR. Code: RoyaleApi. Website: Wintertime/./site",
@@ -48,7 +48,7 @@
       "warTrophiesAtRace": 2589,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-31T10:50:06.271Z"
+      "warResultObservedAt": "2026-12-31T10:54:20.916Z"
     },
     {
       "season": "139-2",
@@ -66,7 +66,7 @@
       "warTrophiesAtRace": 2569,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-31T10:50:06.271Z"
+      "warResultObservedAt": "2026-12-31T10:54:20.916Z"
     },
     {
       "season": "139-1",
@@ -84,7 +84,7 @@
       "warTrophiesAtRace": 2549,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-31T10:50:06.271Z"
+      "warResultObservedAt": "2026-12-31T10:54:20.916Z"
     },
     {
       "season": "138-5",
@@ -102,7 +102,7 @@
       "warTrophiesAtRace": 2449,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-31T10:50:06.271Z"
+      "warResultObservedAt": "2026-12-31T10:54:20.916Z"
     },
     {
       "season": "138-4",
@@ -120,7 +120,7 @@
       "warTrophiesAtRace": 2429,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-31T10:50:06.271Z"
+      "warResultObservedAt": "2026-12-31T10:54:20.916Z"
     },
     {
       "season": "138-3",
@@ -138,7 +138,7 @@
       "warTrophiesAtRace": 2409,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-31T10:50:06.271Z"
+      "warResultObservedAt": "2026-12-31T10:54:20.916Z"
     },
     {
       "season": "138-2",
@@ -156,7 +156,7 @@
       "warTrophiesAtRace": 2389,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-31T10:50:06.271Z"
+      "warResultObservedAt": "2026-12-31T10:54:20.916Z"
     },
     {
       "season": "138-1",
@@ -174,7 +174,7 @@
       "warTrophiesAtRace": 2369,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-31T10:50:06.271Z"
+      "warResultObservedAt": "2026-12-31T10:54:20.916Z"
     },
     {
       "season": "137-4",
@@ -197,7 +197,7 @@
       "warTrophiesAtRace": 2269,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-31T10:50:06.271Z"
+      "warResultObservedAt": "2026-12-31T10:54:20.916Z"
     },
     {
       "season": "137-3",
@@ -220,7 +220,7 @@
       "warTrophiesAtRace": 2249,
       "repairPoints": 0,
       "warResultSource": "WarStats official-api cache",
-      "warResultObservedAt": "2026-12-31T10:50:06.271Z"
+      "warResultObservedAt": "2026-12-31T10:54:20.916Z"
     }
   ],
   "topMetaDecks": [
@@ -689,7 +689,7 @@
       "trophies": 14000,
       "daysOffline": 0,
       "donations": 599,
-      "donationsReceived": 296,
+      "donationsReceived": 304,
       "warParticipation": 79,
       "warFame": 2378,
       "decksThisWeek": 0,
@@ -6201,8 +6201,8 @@
       "trackerStatus": "Đáng tin",
       "trophies": 13493,
       "daysOffline": 0,
-      "donations": 118,
-      "donationsReceived": 200,
+      "donations": 152,
+      "donationsReceived": 205,
       "warParticipation": 99,
       "warFame": 2895,
       "decksThisWeek": 0,
@@ -7357,7 +7357,7 @@
       "trophies": 13004,
       "daysOffline": 0,
       "donations": 176,
-      "donationsReceived": 192,
+      "donationsReceived": 200,
       "warParticipation": 0,
       "warFame": 0,
       "decksThisWeek": 4,
@@ -10117,11 +10117,11 @@
       "trackerStatus": "Đáng tin",
       "trophies": 10793,
       "daysOffline": 0,
-      "donations": 184,
-      "donationsReceived": 232,
+      "donations": 189,
+      "donationsReceived": 240,
       "warParticipation": 94,
       "warFame": 2230,
-      "decksThisWeek": 0,
+      "decksThisWeek": 1,
       "warDecksHistory": [
         9,
         14,
@@ -10580,7 +10580,7 @@
       "trophies": 10672,
       "daysOffline": 0,
       "donations": 35,
-      "donationsReceived": 310,
+      "donationsReceived": 320,
       "warParticipation": 94,
       "warFame": 2645,
       "decksThisWeek": 0,
@@ -12199,7 +12199,7 @@
       "trophies": 14000,
       "daysOffline": 0,
       "donations": 599,
-      "donationsReceived": 296,
+      "donationsReceived": 304,
       "warParticipation": 79,
       "warFame": 2378,
       "decksThisWeek": 0,
@@ -17711,8 +17711,8 @@
       "trackerStatus": "Đáng tin",
       "trophies": 13493,
       "daysOffline": 0,
-      "donations": 118,
-      "donationsReceived": 200,
+      "donations": 152,
+      "donationsReceived": 205,
       "warParticipation": 99,
       "warFame": 2895,
       "decksThisWeek": 0,
@@ -18867,7 +18867,7 @@
       "trophies": 13004,
       "daysOffline": 0,
       "donations": 176,
-      "donationsReceived": 192,
+      "donationsReceived": 200,
       "warParticipation": 0,
       "warFame": 0,
       "decksThisWeek": 4,
@@ -21627,11 +21627,11 @@
       "trackerStatus": "Đáng tin",
       "trophies": 10793,
       "daysOffline": 0,
-      "donations": 184,
-      "donationsReceived": 232,
+      "donations": 189,
+      "donationsReceived": 240,
       "warParticipation": 94,
       "warFame": 2230,
-      "decksThisWeek": 0,
+      "decksThisWeek": 1,
       "warDecksHistory": [
         9,
         14,
@@ -22090,7 +22090,7 @@
       "trophies": 10672,
       "daysOffline": 0,
       "donations": 35,
-      "donationsReceived": 310,
+      "donationsReceived": 320,
       "warParticipation": 94,
       "warFame": 2645,
       "decksThisWeek": 0,
